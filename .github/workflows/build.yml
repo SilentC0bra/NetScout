@@ -1,83 +1,134 @@
 name: Build APK
+
 on:
   push:
     branches: [main, master]
     tags: ["v*"]
+  pull_request:
   workflow_dispatch:
+
 permissions:
   contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unzip project
+
+      - name: Prepare project source
+        id: project
+        shell: bash
         run: |
-          ZIP=$(find . -maxdepth 2 -iname "*.zip" | head -1)
-          echo "Found zip: $ZIP"
-          mkdir -p /tmp/proj
-          unzip -q -o "$ZIP" -d /tmp/proj
-      - name: Find project folder
-        id: p
-        run: echo "dir=$(dirname "$(find /tmp/proj -name settings.gradle.kts | head -1)")" >> "$GITHUB_OUTPUT"
+          set -euo pipefail
+          ZIP="$(find . -maxdepth 2 -type f -iname 'NetScout*.zip' -not -path './.git/*' | sort -V | tail -n 1)"
+          if [ -z "$ZIP" ]; then
+            ZIP="$(find . -maxdepth 2 -type f -iname '*.zip' -not -path './.git/*' | head -n 1)"
+          fi
+
+          if [ -n "$ZIP" ]; then
+            echo "Using source archive: $ZIP"
+            mkdir -p "$RUNNER_TEMP/netscout"
+            unzip -q -o "$ZIP" -d "$RUNNER_TEMP/netscout"
+            PROJECT_DIR="$(dirname "$(find "$RUNNER_TEMP/netscout" -name settings.gradle.kts -type f | head -n 1)")"
+          elif [ -f "settings.gradle.kts" ] && [ -d "app" ]; then
+            echo "Using project checked out at repository root"
+            PROJECT_DIR="$GITHUB_WORKSPACE"
+          else
+            echo "ERROR: No NetScout ZIP or Gradle project was found."
+            exit 1
+          fi
+
+          if [ -z "${PROJECT_DIR:-}" ] || [ ! -f "$PROJECT_DIR/settings.gradle.kts" ] || [ ! -d "$PROJECT_DIR/app" ]; then
+            echo "ERROR: The archive does not contain a valid Android Gradle project."
+            exit 1
+          fi
+          echo "dir=$PROJECT_DIR" >> "$GITHUB_OUTPUT"
+
       - name: Download full IEEE MAC vendor list
         continue-on-error: true
-        working-directory: ${{ steps.p.outputs.dir }}
+        working-directory: ${{ steps.project.outputs.dir }}
+        shell: bash
         run: |
-          curl -fsSL --retry 3 -A "Mozilla/5.0" https://standards-oui.ieee.org/oui/oui.csv -o /tmp/oui.csv
-          python3 - <<'PY'
-          import csv, shutil
+          set -euo pipefail
+          curl -fsSL --retry 3 -A "Mozilla/5.0" \
+            https://standards-oui.ieee.org/oui/oui.csv -o "$RUNNER_TEMP/oui.csv"
+          python3 - "$RUNNER_TEMP/oui.csv" <<'PY'
+          import csv, sys
           rows = 0
-          with open('/tmp/oui.csv', newline='', encoding='utf-8', errors='replace') as f, open('/tmp/oui.txt', 'w', encoding='utf-8') as o:
-              for r in csv.reader(f):
-                  if len(r) >= 3 and len(r[1]) == 6:
-                      o.write(r[1].upper() + '\t' + r[2].strip().replace('\t', ' ') + '\n')
+          with open(sys.argv[1], newline="", encoding="utf-8", errors="replace") as src, \
+               open("app/src/main/assets/oui.txt", "w", encoding="utf-8") as dst:
+              for row in csv.reader(src):
+                  if len(row) >= 3 and len(row[1].strip()) == 6:
+                      dst.write(row[1].strip().upper() + "\t" +
+                                row[2].strip().replace("\t", " ") + "\n")
                       rows += 1
-          print('OUI entries:', rows)
-          if rows > 1000:
-              shutil.copyfile('/tmp/oui.txt', 'app/src/main/assets/oui.txt')
+          print("IEEE OUI entries:", rows)
+          if rows < 1000:
+              raise SystemExit("IEEE OUI download was incomplete")
           PY
+
       - name: Set version from tag
+        shell: bash
         run: |
-          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then echo "APP_VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"; fi
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            echo "APP_VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
+          else
+            echo "APP_VERSION=4.1.0" >> "$GITHUB_ENV"
+          fi
+
       - name: Prepare signing key
         env:
           KS_B64: ${{ secrets.KEYSTORE_BASE64 }}
           KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
           K_ALIAS: ${{ secrets.KEY_ALIAS }}
           K_PASS: ${{ secrets.KEY_PASSWORD }}
+        shell: bash
         run: |
-          if [ -n "$KS_B64" ]; then
-            echo "$KS_B64" | base64 -d > /tmp/release.jks
-            echo "KEYSTORE_FILE=/tmp/release.jks" >> "$GITHUB_ENV"
+          if [ -n "${KS_B64:-}" ]; then
+            echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            echo "KEYSTORE_FILE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
             echo "KEYSTORE_PASSWORD=$KS_PASS" >> "$GITHUB_ENV"
             echo "KEY_ALIAS=$K_ALIAS" >> "$GITHUB_ENV"
             echo "KEY_PASSWORD=$K_PASS" >> "$GITHUB_ENV"
-            echo "Using release signing key"
+            echo "Using configured release signing key"
           else
-            echo "No signing secrets found: APK will use the debug key"
+            echo "No release signing secrets found; the Gradle project will use its configured fallback key."
           fi
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          java-version: "17"
+
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.9"
+
       - name: Build release APK
-        working-directory: ${{ steps.p.outputs.dir }}
-        run: gradle assembleRelease --console=plain
-      - name: Collect APK
+        working-directory: ${{ steps.project.outputs.dir }}
+        run: gradle --no-daemon assembleRelease --console=plain
+
+      - name: Verify APK
         id: apk
-        working-directory: ${{ steps.p.outputs.dir }}
+        working-directory: ${{ steps.project.outputs.dir }}
+        shell: bash
         run: |
-          NAME="NetScout-${APP_VERSION:-dev-$GITHUB_RUN_NUMBER}.apk"
-          cp app/build/outputs/apk/release/app-release.apk "/tmp/$NAME"
-          echo "path=/tmp/$NAME" >> "$GITHUB_OUTPUT"
+          set -euo pipefail
+          APK="app/build/outputs/apk/release/app-release.apk"
+          test -s "$APK"
+          NAME="NetScout-${APP_VERSION:-4.1.0}-${GITHUB_RUN_NUMBER}.apk"
+          cp "$APK" "$RUNNER_TEMP/$NAME"
+          echo "path=$RUNNER_TEMP/$NAME" >> "$GITHUB_OUTPUT"
+          sha256sum "$RUNNER_TEMP/$NAME"
+
       - uses: actions/upload-artifact@v4
         with:
-          name: NetScout-apk
+          name: NetScout-${{ env.APP_VERSION }}-APK
           path: ${{ steps.apk.outputs.path }}
+          if-no-files-found: error
+          retention-days: 30
+
       - name: Publish GitHub Release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
