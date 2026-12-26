@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.3.0
+- Added a Wi-Fi health card with last scan and measurement history, plus connection diagnostics.
+- Added per-network trusted devices and password-encrypted list backups.
+- Added pinned tool favorites with gold stars and weekly firewall schedules.
+- Added floor-plan Wi-Fi heatmaps and QR-based local file transfer with receiver acceptance.
+- See the [Arabic and English release notes](RELEASE-NOTES.md).
+
 ## 4.2.1
 - Fixed the Wi-Fi tab reading the previous Android scan cache before a scan finished. The tab now waits for Android to report completion and labels saved results, timeouts and failures.
 - Added visible scan progress and guidance for Wi-Fi, Location services and Location permission in English, Arabic and French.

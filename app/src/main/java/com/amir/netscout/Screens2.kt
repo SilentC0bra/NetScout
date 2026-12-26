@@ -1,6 +1,7 @@
 package com.amir.netscout
 
 import com.amir.netscout.feature.firewall.DailyWindow
+import java.time.DayOfWeek
 import com.amir.netscout.feature.firewall.DomainRules
 import com.amir.netscout.feature.firewall.UsageAlerts
 import com.amir.netscout.ui.KV
@@ -51,10 +52,11 @@ fun FirewallTool() {
     var blocked by remember { mutableStateOf(FirewallStore.blocked(ctx)) }
     var scheduled by remember { mutableStateOf(FirewallStore.scheduled(ctx)) }
     var dns by remember { mutableStateOf(FirewallStore.dnsMode(ctx)) }
-    val initialWindow = remember { FirewallStore.window(ctx) }
+    var windows by remember { mutableStateOf(FirewallStore.windows(ctx)) }
+    var day by remember { mutableStateOf(DayOfWeek.MONDAY) }
     fun viewTime(m: Int) = String.format(Locale.US, "%02d:%02d", m / 60, m % 60)
-    var start by remember { mutableStateOf(viewTime(initialWindow?.start ?: 1320)) }
-    var end by remember { mutableStateOf(viewTime(initialWindow?.end ?: 420)) }
+    var start by remember { mutableStateOf(viewTime(windows.byDay[day]?.start ?: 1320)) }
+    var end by remember { mutableStateOf(viewTime(windows.byDay[day]?.end ?: 420)) }
     var domains by remember { mutableStateOf(FirewallStore.domains(ctx).sorted().joinToString("\n")) }
     var status by remember { mutableStateOf("") }
     fun restart() { if (enabled && !Firewall.apply(ctx)) FirewallStore.fault = true }
@@ -113,16 +115,35 @@ fun FirewallTool() {
         if (status.isNotEmpty()) Text(status)
         return
     }
-    Text(localized(com.amir.netscout.R.string.ns_069), style = MaterialTheme.typography.bodySmall)
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        OutlinedTextField(start, { start = it.take(5) }, Modifier.weight(1f), singleLine = true, label = { Text(localized(com.amir.netscout.R.string.ns_070)) })
-        OutlinedTextField(end, { end = it.take(5) }, Modifier.weight(1f), singleLine = true, label = { Text(localized(com.amir.netscout.R.string.ns_071)) })
+    Text(t("Weekly schedule", "الجدول الأسبوعي", "Horaire hebdomadaire"), style = MaterialTheme.typography.titleSmall)
+    Text(t("Choose a day and save its time. Overnight windows end the next morning.",
+        "اختار نهار واحفظ الساعات. الفترة الليلية تكمل حتى صباح الغد.",
+        "Choisissez un jour et enregistrez l’heure. Un créneau de nuit se termine le lendemain."),
+        style = MaterialTheme.typography.bodySmall)
+    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        DayOfWeek.values().forEach { option ->
+            val label = option.getDisplayName(java.time.format.TextStyle.SHORT, Locale.getDefault())
+            FilterChip(option == day, { day = option; status = "";
+                start = viewTime(windows.byDay[day]?.start ?: 1320); end = viewTime(windows.byDay[day]?.end ?: 420)
+            }, { Text(if (option in windows.byDay) "$label •" else label) })
+        }
     }
-    OutlinedButton(onClick = {
-        val from = DailyWindow.minute(start); val to = DailyWindow.minute(end)
-        if (from == null || to == null || from == to) status = localized(com.amir.netscout.R.string.ns_072)
-        else { FirewallStore.setWindow(ctx, DailyWindow(from, to)); restart(); status = localized(com.amir.netscout.R.string.ns_073) }
-    }) { Text(localized(com.amir.netscout.R.string.ns_074)) }
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        OutlinedTextField(start, { start = it.take(5) }, Modifier.weight(1f), singleLine = true, label = { Text(localized(R.string.ns_070)) })
+        OutlinedTextField(end, { end = it.take(5) }, Modifier.weight(1f), singleLine = true, label = { Text(localized(R.string.ns_071)) })
+    }
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        OutlinedButton(onClick = {
+            val from = DailyWindow.minute(start); val to = DailyWindow.minute(end)
+            if (from == null || to == null || from == to) status = localized(R.string.ns_072)
+            else { FirewallStore.setWindow(ctx, day, DailyWindow(from, to)); windows = FirewallStore.windows(ctx); restart()
+                status = t("Saved for this day.", "تحفظ لهذا النهار.", "Enregistré pour ce jour.") }
+        }) { Text(localized(R.string.ns_074)) }
+        TextButton(onClick = { FirewallStore.setWindow(ctx, day, null); windows = FirewallStore.windows(ctx); restart()
+            status = t("No schedule for this day.", "ما كاش جدول لهذا النهار.", "Aucun horaire pour ce jour.") }, enabled = day in windows.byDay) {
+            Text(t("Clear day", "مسح النهار", "Effacer ce jour"))
+        }
+    }
     if (status.isNotEmpty()) Text(status)
     OutlinedTextField(query, { query = it }, Modifier.fillMaxWidth(), singleLine = true, label = { Text(localized(com.amir.netscout.R.string.ns_075)) })
     Row(verticalAlignment = Alignment.CenterVertically) {

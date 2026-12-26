@@ -24,7 +24,11 @@ class DevicesViewModel(private val app: Application) : AndroidViewModel(app) {
     var scanning by mutableStateOf(false)
         private set
 
-    fun refreshNetwork() { info = Net.info(app) }
+    fun refreshNetwork() {
+        val next = Net.info(app)
+        if (!scanning && (info?.networkId != next?.networkId || info?.ip != next?.ip)) results.clear()
+        info = next
+    }
 
     fun scan() {
         if (scanning) return
@@ -35,8 +39,10 @@ class DevicesViewModel(private val app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             try {
                 Net.scan(app, network) { device -> withContext(Dispatchers.Main.immediate) { results.add(device) } }
+                val current = Net.info(app)
+                if (current?.networkId != network.networkId || current?.ip != network.ip) { results.clear(); return@launch }
                 Store.record(results.toList())
-                Store.setLast(results.size)
+                Store.setLast(results.size, network.networkId)
                 NetWidget.updateAll(app)
                 Store.tick++
             } finally {

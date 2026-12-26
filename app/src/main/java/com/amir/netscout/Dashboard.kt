@@ -48,7 +48,7 @@ object Dashboard {
         val language = ctx.resources.configuration.locales[0].language
         val rtl = language == "ar"
         val f = SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US)
-        val base = Store.baseline()
+        val base = Store.baseline(info?.networkId)
         val sorted = ds.sortedBy { Net.ipToLong(it.ip) }
         val cams = sorted.count { it.kind == "camera" }
         val unknown = sorted.count { base && !Store.metaFor(it).trusted && !it.isSelf && !it.isGateway }

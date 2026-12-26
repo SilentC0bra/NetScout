@@ -2,6 +2,10 @@ package com.amir.netscout.feature.tools
 
 import com.amir.netscout.*
 import com.amir.netscout.ui.*
+import com.amir.netscout.storage.CipherValues
+import com.amir.netscout.feature.wifi.DiagnosePanel
+import com.amir.netscout.feature.share.QrSharePanel
+import androidx.compose.material.icons.filled.Star
 import com.amir.netscout.feature.maps.*
 import com.amir.netscout.feature.internet.*
 import android.Manifest
@@ -40,6 +44,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.AnnotatedString
@@ -56,6 +61,7 @@ import java.util.Locale
 import kotlin.math.ln
 
 fun toolName(id: String): String = when (id) {
+    "diagnosis" -> t("Connection diagnosis", "تشخيص الاتصال", "Diagnostic de connexion")
     "ping" -> "Ping"
     "trace" -> "Traceroute"
     "dns" -> localized(com.amir.netscout.R.string.ns_163)
@@ -73,6 +79,7 @@ fun toolName(id: String): String = when (id) {
     "iplookup" -> localized(com.amir.netscout.R.string.ns_207)
     "vendor" -> localized(com.amir.netscout.R.string.ns_208)
     "traffic" -> localized(com.amir.netscout.R.string.ns_209)
+    "floorplan" -> t("Wi-Fi floor plan", "خريطة الواي فاي في الدار", "Plan de couverture Wi-Fi")
     "heat" -> localized(com.amir.netscout.R.string.ns_210)
     "firewall" -> localized(com.amir.netscout.R.string.ns_017)
     "usage" -> localized(com.amir.netscout.R.string.ns_211)
@@ -81,32 +88,53 @@ fun toolName(id: String): String = when (id) {
     "topology" -> localized(com.amir.netscout.R.string.ns_214)
     "security" -> localized(com.amir.netscout.R.string.ns_215)
     "history" -> localized(com.amir.netscout.R.string.ns_216)
+    "qrshare" -> t("QR file transfer", "نقل الملفات بكود QR", "Transfert de fichiers par QR")
     "share" -> localized(com.amir.netscout.R.string.ns_217)
     else -> localized(com.amir.netscout.R.string.ns_218)
 }
 
 @Composable
 fun ToolsTab(onOpen: (String) -> Unit) {
+    val favoriteStar = if (MaterialTheme.colorScheme.surface.luminance() < 0.5f) {
+        Color(0xFFFFC83D)
+    } else {
+        Color(0xFFA36A00)
+    }
+    val favoritePrefs = remember(LocalContext.current) { CipherValues(AppStrings.context, "tools") }
+    var favorites by remember { mutableStateOf(favoritePrefs.getStringSet("favorites", emptySet())) }
     val groups = listOf(
-        localized(com.amir.netscout.R.string.ns_219) to listOf("topology", "security", "history"),
+        localized(com.amir.netscout.R.string.ns_219) to listOf("diagnosis", "topology", "security", "history"),
         localized(com.amir.netscout.R.string.ns_220) to listOf("firewall", "usage", "radar", "cameras"),
-        localized(com.amir.netscout.R.string.ns_221) to listOf("share"),
-        localized(com.amir.netscout.R.string.ns_222) to listOf("heat", "channel", "router"),
+        localized(com.amir.netscout.R.string.ns_221) to listOf("qrshare", "share"),
+        localized(com.amir.netscout.R.string.ns_222) to listOf("floorplan", "heat", "channel", "router"),
         localized(com.amir.netscout.R.string.ns_223) to listOf(
             "dnsbench", "ssl", "subnet", "banner", "iplookup", "vendor", "traffic",
             "ping", "trace", "dns", "whois", "ports", "wol", "http", "ble", "pass"
         )
     )
+    val all = groups.flatMap { it.second }
+    val pinned = all.filter { it in favorites }
+    val sections = if (pinned.isEmpty()) groups else listOf(t("Favorites", "المفضلة", "Favoris") to pinned) + groups
     LazyColumn {
-        for ((title, ids) in groups) {
+        for ((section, entry) in sections.withIndex()) {
+            val (title, ids) = entry
+            val shown = if (pinned.isNotEmpty() && section > 0) ids.filterNot { it in favorites } else ids
+            if (shown.isEmpty()) continue
             item {
-                Text(
-                    title, Modifier.padding(16.dp, 16.dp, 16.dp, 4.dp),
-                    style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary
-                )
+                Text(title, Modifier.padding(16.dp, 16.dp, 16.dp, 4.dp),
+                    style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
             }
-            items(ids) { id ->
-                ListItem(headlineContent = { Text(toolName(id)) }, modifier = Modifier.clickable { onOpen(id) })
+            items(shown) { id ->
+                ListItem(headlineContent = { Text(toolName(id)) }, modifier = Modifier.clickable { onOpen(id) }, trailingContent = {
+                    IconButton(onClick = {
+                        favorites = if (id in favorites) favorites - id else favorites + id
+                        favoritePrefs.edit().putStringSet("favorites", favorites).apply()
+                    }) {
+                        Icon(Icons.Default.Star,
+                            if (id in favorites) t("Remove favorite", "نحّي من المفضلة", "Retirer des favoris") else t("Add favorite", "زيد للمفضلة", "Ajouter aux favoris"),
+                            tint = if (id in favorites) favoriteStar else MaterialTheme.colorScheme.outline)
+                    }
+                })
                 HorizontalDivider()
             }
         }
@@ -148,13 +176,16 @@ fun ToolScreen(id: String, info: NetInfo?, devices: List<Device>, onBack: () -> 
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             when (id) {
+                "diagnosis" -> DiagnosePanel()
                 "pass" -> PasswordGen()
                 "ble" -> BleTool()
+                "floorplan" -> FloorPlan()
                 "heat" -> HeatMap(info)
                 "firewall" -> FirewallTool()
                 "usage" -> UsageTool()
                 "radar" -> RadarTool()
                 "cameras" -> CameraTool(info, devices)
+                "qrshare" -> QrSharePanel()
                 "share" -> ShareTool(info)
                 "traffic" -> TrafficTool()
                 "topology" -> NetworkTopologyScreen(info, devices)

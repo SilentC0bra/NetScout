@@ -2,25 +2,15 @@ name: NetScout build
 on:
   pull_request:
   workflow_dispatch:
-    inputs:
-      signed_update:
-        description: Sign an in-place update with the original key (private repository only)
-        default: false
-        type: boolean
 
 permissions:
   contents: read
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
-      - name: Refuse signed builds outside the private NetScout repository
-        if: github.event_name == 'workflow_dispatch' && inputs.signed_update && (!github.event.repository.private || github.repository != 'SilentC0bra/NetScout')
-        run: |
-          echo "A signed update must be built inside the private SilentC0bra/NetScout repository."
-          exit 64
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
@@ -33,7 +23,19 @@ jobs:
           gradle-version: '8.9'
       - name: Install exact Android SDK inputs
         shell: bash
-        run: sdkmanager --sdk_root="$ANDROID_HOME" 'platforms;android-36' 'build-tools;34.0.0' 'build-tools;35.0.0'
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_HOME:?Android SDK is not configured}"
+          if [[ -f "$SDK/platforms/android-36/android.jar" && -x "$SDK/build-tools/34.0.0/aapt2" && -x "$SDK/build-tools/35.0.0/apksigner" && -x "$SDK/build-tools/35.0.0/zipalign" && -x "$SDK/build-tools/35.0.0/aapt2" ]]; then
+            echo "Required Android SDK packages are already installed."
+          else
+            SDKMANAGER="$(command -v sdkmanager || true)"
+            if [[ -z "$SDKMANAGER" ]]; then
+              SDKMANAGER="$(find "$SDK/cmdline-tools" -type f -path '*/bin/sdkmanager' -print | sort -V | tail -n 1)"
+            fi
+            test -x "$SDKMANAGER"
+            "$SDKMANAGER" --sdk_root="$SDK" 'platforms;android-36' 'build-tools;34.0.0' 'build-tools;35.0.0'
+          fi
       - name: Run unit tests, lint, and debug build
         shell: bash
         run: |
@@ -46,42 +48,3 @@ jobs:
           if errors:
               raise SystemExit('Release lint errors: ' + ', '.join(errors))
           PYTHON
-      - name: Sign and verify the update
-        if: github.event_name == 'workflow_dispatch' && inputs.signed_update && github.event.repository.private && github.repository == 'SilentC0bra/NetScout'
-        env:
-          KS_B64: ${{ secrets.KEYSTORE_BASE64 }}
-          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          : "${KS_B64:?Original NetScout keystore is missing}"
-          : "${KEYSTORE_PASSWORD:?Keystore password is missing}"
-          : "${KEY_ALIAS:?Alias is missing}"
-          : "${KEY_PASSWORD:?Key password is missing}"
-          export KEYSTORE_FILE="$RUNNER_TEMP/netscout-original.jks"
-          umask 077
-          trap 'rm -f "$KEYSTORE_FILE"' EXIT
-          printf '%s' "$KS_B64" | base64 -d > "$KEYSTORE_FILE"
-          unset KS_B64
-          gradle --no-daemon assembleRelease
-          APK=app/build/outputs/apk/release/app-release.apk
-          APKSIGNER="$ANDROID_HOME/build-tools/35.0.0/apksigner"
-          "$ANDROID_HOME/build-tools/35.0.0/zipalign" -c -P 16 4 "$APK"
-          "$ANDROID_HOME/build-tools/35.0.0/aapt2" dump badging "$APK" | awk '/^package:/{print}' > "$RUNNER_TEMP/package.txt"
-          grep -E "^package: name='com\.amir\.netscout' versionCode='[0-9]+' versionName='4\.2\.1'" "$RUNNER_TEMP/package.txt"
-          CODE="$(sed -n "s/.*versionCode='\([0-9]*\)'.*/\1/p" "$RUNNER_TEMP/package.txt")"
-          test "$CODE" -ge 118
-          "$APKSIGNER" verify --verbose --print-certs "$APK" > "$RUNNER_TEMP/signature.txt"
-          grep -Fx 'Number of signers: 1' "$RUNNER_TEMP/signature.txt"
-          grep -Fx 'Signer #1 certificate SHA-256 digest: 6fddc3a37796e8c143c2f62d648699c0864abfe8bf469bf564affbcadbbd840b' "$RUNNER_TEMP/signature.txt"
-          cp "$APK" "$RUNNER_TEMP/NetScout-4.2.1.apk"
-          sha256sum "$RUNNER_TEMP/NetScout-4.2.1.apk"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        if: github.event_name == 'workflow_dispatch' && inputs.signed_update && github.event.repository.private && github.repository == 'SilentC0bra/NetScout'
-        with:
-          name: NetScout-4.2.1-signed-update
-          path: ${{ runner.temp }}/NetScout-4.2.1.apk
-          if-no-files-found: error
-          retention-days: 7

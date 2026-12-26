@@ -26,7 +26,7 @@ import com.amir.netscout.ui.KV
 import kotlinx.coroutines.launch
 
 @Composable
-fun WifiTab(i: NetInfo?) {
+fun WifiTab(i: NetInfo?, onDiagnosis: () -> Unit) {
     val ctx = LocalContext.current
     val addresses = Net.wifiAddresses(ctx)
     val scanner = remember(ctx) { NearbyWifiScanner(ctx) }
@@ -50,6 +50,7 @@ fun WifiTab(i: NetInfo?) {
         if (issue == null) start() else result = WifiScanOutcome(issue)
     }
     Column(Modifier.verticalScroll(rememberScrollState())) {
+        WifiHealth(i, onDiagnosis)
         if (i == null && addresses == null) {
             Text(localized(R.string.ns_234), Modifier.padding(16.dp))
         } else if (i != null) {

@@ -18,6 +18,15 @@ internal data class DailyWindow(val start: Int, val end: Int) {
     }
 }
 
+internal data class WeeklyWindows(val byDay: Map<java.time.DayOfWeek, DailyWindow>) {
+    fun contains(day: java.time.DayOfWeek, minute: Int): Boolean {
+        val today = byDay[day]
+        val yesterday = byDay[day.minus(1)]
+        return (today != null && if (today.start < today.end) minute in today.start until today.end else minute >= today.start) ||
+            (yesterday != null && yesterday.start > yesterday.end && minute < yesterday.end)
+    }
+}
+
 internal object DomainRules {
     fun normalize(line: String): String? = try {
         val value = IDN.toASCII(line.trim().trimEnd('.'), IDN.USE_STD3_ASCII_RULES).lowercase(Locale.ROOT)

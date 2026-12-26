@@ -30,6 +30,7 @@ class SpeedViewModel(private val context: Application) : AndroidViewModel(contex
 
     fun measure() {
         if (state.busy) return
+        val startingWifi = Net.info(context)?.networkId
         state = SpeedState(busy = true)
         viewModelScope.launch {
             try {
@@ -42,7 +43,7 @@ class SpeedViewModel(private val context: Application) : AndroidViewModel(contex
                 val upload = Tools.upMbps()
                 state = state.copy(up = upload, failed = download < 0 || upload < 0)
                 if (download >= 0 && upload >= 0) {
-                    Store.addSpeed(SpeedRec(System.currentTimeMillis(), download, upload, latency))
+                    Store.addSpeed(SpeedRec(System.currentTimeMillis(), download, upload, latency, startingWifi?.takeIf { it == Net.info(context)?.networkId }))
                     NetWidget.updateAll(context)
                 }
             } catch (e: CancellationException) { throw e }

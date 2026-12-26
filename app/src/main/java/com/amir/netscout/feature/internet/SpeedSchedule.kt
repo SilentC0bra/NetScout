@@ -44,6 +44,7 @@ class SpeedWorker(context: Context, params: WorkerParameters) : CoroutineWorker(
             if (SpeedSchedule.hours(ctx) == 0) return Result.success()
             val cm = ctx.getSystemService(ConnectivityManager::class.java)
             val network = cm.activeNetwork ?: return Result.success()
+            val wifiId = Net.info(ctx)?.networkId
             val c = cm.getNetworkCapabilities(network) ?: return Result.success()
             if (!c.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) ||
                 !c.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED) ||
@@ -55,7 +56,7 @@ class SpeedWorker(context: Context, params: WorkerParameters) : CoroutineWorker(
             if (down < 0 || up < 0 || cm.activeNetwork != network || SpeedSchedule.hours(ctx) == 0) return Result.success()
             withContext(Dispatchers.IO) { Store.init(ctx) }
             withContext(Dispatchers.Main.immediate) {
-                Store.addSpeed(SpeedRec(System.currentTimeMillis(), down, up, latency))
+                Store.addSpeed(SpeedRec(System.currentTimeMillis(), down, up, latency, wifiId?.takeIf { it == Net.info(ctx)?.networkId }))
                 NetWidget.updateAll(ctx)
             }
             Result.success()

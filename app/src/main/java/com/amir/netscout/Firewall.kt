@@ -12,7 +12,9 @@ import androidx.core.content.ContextCompat
 import com.amir.netscout.feature.firewall.DailyWindow
 import com.amir.netscout.feature.firewall.DomainDns
 import kotlinx.coroutines.*
-import java.time.LocalTime
+import java.time.LocalDateTime
+import java.time.DayOfWeek
+import com.amir.netscout.feature.firewall.WeeklyWindows
 import android.app.usage.NetworkStats
 import android.app.usage.NetworkStatsManager
 import android.content.Context
@@ -51,12 +53,21 @@ object FirewallStore {
     }
 
     fun scheduled(ctx: Context): Set<String> = sp(ctx).getStringSet("scheduled", emptySet())
-    internal fun window(ctx: Context): DailyWindow? = runCatching {
+    internal fun windows(ctx: Context): WeeklyWindows {
         val s = sp(ctx)
-        DailyWindow(s.getInt("scheduleStart", -1), s.getInt("scheduleEnd", -1))
-    }.getOrNull()
-    internal fun setWindow(ctx: Context, w: DailyWindow) {
-        sp(ctx).edit().putInt("scheduleStart", w.start).putInt("scheduleEnd", w.end).apply()
+        val old = runCatching { DailyWindow(s.getInt("scheduleStart", -1), s.getInt("scheduleEnd", -1)) }.getOrNull()
+        val days = DayOfWeek.values().mapNotNull { day ->
+            val raw = s.getString("schedule_${day.value}", null)
+            val window = if (raw == null) old else runCatching {
+                val times = raw.split(':')
+                DailyWindow(times[0].toInt(), times[1].toInt())
+            }.getOrNull()
+            window?.let { day to it }
+        }.toMap()
+        return WeeklyWindows(days)
+    }
+    internal fun setWindow(ctx: Context, day: DayOfWeek, w: DailyWindow?) {
+        sp(ctx).edit().putString("schedule_${day.value}", w?.let { "${it.start}:${it.end}" }.orEmpty()).apply()
     }
     fun setScheduled(ctx: Context, pkg: String, enabled: Boolean) {
         val values = scheduled(ctx).toMutableSet()
@@ -166,9 +177,9 @@ class FirewallService : VpnService() {
             runTun(next) { fd, active -> DomainDns.serve(this, fd, domains, active) }
             return
         }
-        val window = FirewallStore.window(this)
-        val now = LocalTime.now().let { it.hour * 60 + it.minute }
-        val blocked = FirewallStore.blocked(this) + if (window?.contains(now) == true) FirewallStore.scheduled(this) else emptySet()
+        val windows = FirewallStore.windows(this)
+        val now = LocalDateTime.now()
+        val blocked = FirewallStore.blocked(this) + if (windows.contains(now.dayOfWeek, now.hour * 60 + now.minute)) FirewallStore.scheduled(this) else emptySet()
         if (blocked == currentApps && (blocked.isEmpty() || tun != null)) return
         stopVpn()
         currentApps = blocked; currentDomains = null

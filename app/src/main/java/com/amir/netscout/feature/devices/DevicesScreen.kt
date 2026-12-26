@@ -125,7 +125,7 @@ fun DevicesTab(
                 style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.align(androidx.compose.ui.Alignment.CenterVertically)
             )
-            if (ctxTick >= 0 && !Store.baseline() && devices.isNotEmpty()) {
+            if (ctxTick >= 0 && info?.networkId != null && !Store.baseline(info.networkId) && devices.isNotEmpty()) {
                 TextButton(onClick = { Store.trustAll(devices.toList()) }) {
                     Text(localized(com.amir.netscout.R.string.ns_148))
                 }
@@ -140,7 +140,7 @@ fun DevicesTab(
                     d.isSelf -> localized(com.amir.netscout.R.string.ns_040)
                     d.isGateway -> localized(com.amir.netscout.R.string.ns_006)
                     d.kind == "camera" -> localized(com.amir.netscout.R.string.ns_149)
-                    Store.baseline() && !m.trusted -> localized(com.amir.netscout.R.string.ns_150)
+                    Store.baseline(info?.networkId) && !m.trusted -> localized(com.amir.netscout.R.string.ns_150)
                     else -> null
                 }
                 ListItem(
@@ -207,7 +207,7 @@ fun DeviceDetail(d: Device, info: NetInfo?, onBack: () -> Unit) {
                     label = { Text("MAC (AA:BB:CC:DD:EE:FF)") }, singleLine = true)
                 Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
                     Text(localized(com.amir.netscout.R.string.ns_155), Modifier.weight(1f))
-                    Switch(trusted, { trusted = it; m.trusted = it; Store.touch() })
+                    Switch(trusted, { trusted = it; m.trusted = it; Store.touch() }, enabled = d.networkId != null)
                 }
                 Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedButton(enabled = !busy, onClick = { go { Tools.ping(d.ip) } }) { Text("Ping") }

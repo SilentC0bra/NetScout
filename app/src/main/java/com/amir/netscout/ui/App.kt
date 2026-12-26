@@ -95,6 +95,10 @@ fun App(onLock: () -> Unit) {
         onDispose { owner?.lifecycle?.removeObserver(observer) }
     }
 
+    LaunchedEffect(tab) {
+        while (tab == 0 || tab == 2) { model.refreshNetwork(); delay(5_000) }
+    }
+
     val pg = page
     if (pg != null) {
         BackHandler { page = null }
@@ -143,7 +147,7 @@ fun App(onLock: () -> Unit) {
             when (tab) {
                 0 -> DevicesTab(devices, scanning, info, onScan = { scan() }, onOpen = { page = Page.Detail(it) })
                 1 -> ToolsTab { page = Page.Tool(it) }
-                2 -> WifiTab(info)
+                2 -> WifiTab(info) { page = Page.Tool("diagnosis") }
                 3 -> InternetTab()
                 else -> SettingsTab(devices)
             }

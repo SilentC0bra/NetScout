@@ -72,7 +72,7 @@ class ScanTile : TileService() {
             val found = Collections.synchronizedList(mutableListOf<Device>())
             Net.scan(applicationContext, info) { found.add(it) }
             val list = found.toList()
-            Store.setLast(list.size)
+            Store.setLast(list.size, info.networkId)
             val fresh = Store.record(list)
             NetWidget.updateAll(applicationContext)
             show(list.size.toString() + " " + localized(com.amir.netscout.R.string.ns_123))

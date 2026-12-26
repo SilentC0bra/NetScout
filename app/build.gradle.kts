@@ -10,8 +10,8 @@ android {
         applicationId = "com.amir.netscout"
         minSdk = 26
         targetSdk = 35
-        versionCode = maxOf(118, (System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 0) + 100)
-        versionName = "4.2.1"
+        versionCode = 119
+        versionName = "4.3.0"
     }
     signingConfigs {
         create("release") {
@@ -60,4 +60,5 @@ dependencies {
     implementation("androidx.compose.material:material-icons-core")
     implementation("androidx.work:work-runtime-ktx:2.9.1")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
+    implementation("com.journeyapps:zxing-android-embedded:4.3.0")
 }

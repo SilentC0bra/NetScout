@@ -17,13 +17,15 @@ import java.net.*
 data class Device(
     val ip: String, val host: String, val mac: String, val pingMs: Long,
     val isSelf: Boolean = false, val isGateway: Boolean = false,
-    val kind: String = "unknown", val info: String = "", val vendor: String = ""
+    val kind: String = "unknown", val info: String = "", val vendor: String = "", val networkId: String? = null
 )
 
 data class NetInfo(
     val ssid: String, val ip: String, val gateway: String, val dns: String,
     val speedMbps: Int, val rssi: Int, val freqMhz: Int, val prefix: Int
-)
+) {
+    val networkId: String? get() = networkIdentity(ssid, gateway)
+}
 
 data class ConnectionAddresses(val ipv6: List<String>, val gatewayV6: String?, val dns: List<String>)
 
@@ -300,7 +302,7 @@ object Net {
                         if (onv != null || strong.isNotEmpty()) kind = "camera"
                         if (onv != null) extra = (extra + " " + onv).trim()
                         if (strong.isNotEmpty()) extra = (extra + " RTSP/DVR ports " + strong.joinToString("/")).trim()
-                        onFound(Device(ip, host, mac, ms, self, gw, kind, extra, vendor))
+                        onFound(Device(ip, host, mac, ms, self, gw, kind, extra, vendor, info.networkId))
                     }
                 }
             }

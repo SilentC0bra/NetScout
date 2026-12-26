@@ -24,7 +24,7 @@ class MonitorWorker(ctx: Context, p: WorkerParameters) : CoroutineWorker(ctx, p)
         Net.scan(c, info) { found.add(it) }
         val list = found.toList()
         withContext(Dispatchers.Main.immediate) {
-            Store.setLast(list.size)
+            Store.setLast(list.size, info.networkId)
             val fresh = Store.record(list)
             NetWidget.updateAll(c)
             if (fresh.isNotEmpty()) Monitor.notifyFresh(c, fresh)

@@ -52,7 +52,7 @@ fun NetworkTopologyScreen(
                             color = when {
                                 shown[index].isSelf -> Color(0xFF16A34A)
                                 shown[index].isGateway -> Color(0xFF2563EB)
-                                Store.baseline() && !Store.metaFor(shown[index]).trusted -> Color(0xFFDC6B35)
+                                Store.baseline(shown[index].networkId) && !Store.metaFor(shown[index]).trusted -> Color(0xFFDC6B35)
                                 else -> primary
                             },
                             radius = 9.dp.toPx(),
@@ -89,8 +89,8 @@ fun NetworkTopologyScreen(
 fun SecurityCenterScreen(devices: List<Device>) {
     val context = LocalContext.current
     val firewallEnabled = FirewallStore.enabled(context)
-    val unknown = devices.filter { !it.isSelf && !it.isGateway && Store.baseline() && !Store.metaFor(it).trusted }
-    val hasBaseline = Store.baseline()
+    val unknown = devices.filter { !it.isSelf && !it.isGateway && Store.baseline(it.networkId) && !Store.metaFor(it).trusted }
+    val hasBaseline = devices.any { Store.baseline(it.networkId) }
     val checks = listOf(
         Triple(hasBaseline, localized(com.amir.netscout.R.string.ns_008),
             if (hasBaseline) localized(com.amir.netscout.R.string.ns_009)
@@ -168,7 +168,7 @@ fun NetworkHistoryScreen() {
             entries.take(80).forEach { entry ->
                 val m = entry.value
                 ListItem(
-                    headlineContent = { Text(m.nick.ifBlank { entry.key }) },
+                    headlineContent = { Text(m.nick.ifBlank { entry.key.substringAfter('|') }) },
                     supportingContent = { Text(
                         localized(com.amir.netscout.R.string.ns_030) + fmtTime(m.first) +
                             " · " + localized(com.amir.netscout.R.string.ns_031) + fmtTime(m.last)

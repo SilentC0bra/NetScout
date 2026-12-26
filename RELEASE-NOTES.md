@@ -1,23 +1,37 @@
-# NetScout 4.2.1 release notes | ملاحظات نت سكاوت 4.2.1
-
-**Android 8.0 or newer / أندرويد 8.0 أو أحدث**
-
-## العربية
-
-- في تبويب **Wi-Fi**، اضغط **Scan** لمشاهدة تقدّم الفحص. ينتظر التطبيق إشارة أندرويد إلى اكتمال الفحص قبل عرض نتائج جديدة.
-- إذا تعذّر الفحص أو انتهت مهلة الانتظار، تظهر رسالة توضّح الحالة. إن وُجدت نتائج محفوظة، تُعرض على أنها محفوظة بدلاً من اعتبارها نتائج فحص جديد.
-- إذا طلب التطبيق إذناً، فعّل خدمات الموقع وامنحه إذن الموقع الدقيق على الأجهزة التي تتطلبه. رسائل الفحص متوفرة بالعربية والإنجليزية والفرنسية.
-
-**التحديث:** عند إتاحة APK موقّع رسمياً لهذا الإصدار، ثبّته فوق النسخة الحالية من دون حذفها. لا تستخدم APK من نوع Debug أو ملفاً غير موقّع للتحديث. الإصدار [v4.2](https://github.com/SilentC0bra/NetScout/releases/tag/v4.2) ما زال التحميل الأحدث على GitHub؛ ملفه لا يتضمن هذا الإصلاح.
-
-**حدود معروفة:** قد يحدّ أندرويد من عدد مرات الفحص، وقد تؤخّر إعدادات البطارية العمل في الخلفية. يلزم اختبار بعض حالات الجدار الناري والعمل في الخلفية على إصدارات أندرويد الأحدث.
+# NetScout 4.3.0 | ملاحظات نت سكاوت
 
 ## English
 
-- In the **Wi-Fi** tab, tap **Scan** to see progress. NetScout waits for Android to report that the scan has finished before showing fresh results.
-- If the scan cannot run or times out, NetScout reports the status. If saved results are available, it labels them as saved instead of presenting them as a new scan.
-- If prompted, turn on Location and grant precise location access on Android versions that require it. Scan messages are available in Arabic, English, and French.
+### Wi-Fi and trusted devices
 
-**Update:** When an official signed APK for this version is available, install it over your existing copy without uninstalling. Do not update a release build with a debug or unsigned APK. [v4.2](https://github.com/SilentC0bra/NetScout/releases/tag/v4.2) is still the latest download on GitHub; its APK does not contain this fix.
+- See the active connection, last device scan, and recent speed and latency in the Wi-Fi health card. Run connection diagnostics to check Wi-Fi, sign-in, DNS, and internet status.
+- Keep a separate trusted-device list for each Wi-Fi network. Export or import a password-encrypted backup. In Settings, you can copy your old trusted list into the active network; it is not copied to every network automatically.
 
-**Known limits:** Android may throttle Wi-Fi scans, and battery settings may delay background work. Some firewall and background behavior still needs testing on newer Android versions.
+### Tools, firewall, and sharing
+
+- Favorite tools stay at the top of Tools and are marked with a gold star in both themes.
+- Set firewall hours by day of the week, including overnight windows.
+- Draw a floor plan or import an image, then record Wi-Fi signal readings on it to build a heatmap.
+- Transfer a file over the same Wi-Fi by QR. The receiver sees the filename and size and must accept before receiving it. The file limit is 2 GiB.
+
+### Install
+
+Download `NetScout-4.3.0.apk` from Assets and install it over the existing official NetScout app without uninstalling. Requires Android 8.0 or later. Build number: 119.
+
+## العربية
+
+### الواي فاي والأجهزة الموثوقة
+
+- تعرض بطاقة صحة الواي فاي حالة الاتصال وآخر فحص للأجهزة والقياسات الأخيرة للسرعة وزمن الاستجابة. يمكنك تشغيل التشخيص للتحقق من الواي فاي وصفحة الدخول وDNS والاتصال بالإنترنت.
+- لكل شبكة واي فاي قائمة أجهزة موثوقة خاصة بها. يمكنك تصدير نسخة احتياطية مشفّرة بكلمة مرور أو استيرادها. من الإعدادات يمكنك نسخ القائمة القديمة إلى الشبكة الحالية؛ لا تُنسخ تلقائياً إلى كل الشبكات.
+
+### الأدوات والجدار الناري والمشاركة
+
+- تظهر الأدوات المفضلة أعلى تبويب الأدوات، وتُميَّز بنجمة ذهبية في الوضعين الفاتح والداكن.
+- اضبط أوقات الجدار الناري لكل يوم من الأسبوع، بما في ذلك الفترات التي تمتد بعد منتصف الليل.
+- ارسم مخطط طابق أو استورد صورة له، ثم سجّل عليه قياسات إشارة الواي فاي لإنشاء خريطة حرارية.
+- انقل ملفاً عبر رمز QR بين جهازين على شبكة الواي فاي نفسها. يرى المستلم اسم الملف وحجمه ويجب أن يوافق قبل الاستلام. الحد الأقصى للملف 2 GiB.
+
+### التثبيت
+
+حمّل `NetScout-4.3.0.apk` من قسم Assets وثبّته فوق نسخة NetScout الرسمية دون حذفها. يتطلب أندرويد 8.0 أو أحدث. رقم البناء: 119.

@@ -25,7 +25,7 @@ data class Meta(
     var first: Long = 0, var last: Long = 0, var mac: String = "", var alerted: Boolean = false
 )
 
-data class SpeedRec(val t: Long, val down: Double, val up: Double, val ping: Long)
+data class SpeedRec(val t: Long, val down: Double, val up: Double, val ping: Long, val networkId: String? = null)
 
 object Store {
     var mode by mutableIntStateOf(0)
@@ -40,6 +40,7 @@ object Store {
     var lastCount = 0
     var lastScan = 0L
     var lastDown = -1f
+    private val networkScans = linkedMapOf<String, Long>()
 
     @Synchronized
     fun init(ctx: Context) {
@@ -53,7 +54,7 @@ object Store {
         }
         val recordsSpeed = JSONArray(db.getString("speeds", "[]") ?: "[]")
         val nextSpeeds = (0 until recordsSpeed.length()).map { index ->
-            recordsSpeed.getJSONObject(index).let { SpeedRec(it.getLong("t"), it.getDouble("d"), it.getDouble("u"), it.getLong("p")) }
+            recordsSpeed.getJSONObject(index).let { SpeedRec(it.getLong("t"), it.getDouble("d"), it.getDouble("u"), it.getLong("p"), it.optString("network").ifEmpty { null }) }
         }
         fun heatGrid(key: String): Map<String, Map<Int, Int>> {
             val record = JSONObject(db.getString(key, "{}") ?: "{}")
@@ -66,6 +67,8 @@ object Store {
         val nextHeatSpeed = heatGrid("heatspeed")
         mode = db.getInt("mode", 0); accent = db.getInt("accent", 0); monitorMin = db.getInt("mon", 0)
         lastCount = db.getInt("lc", 0); lastScan = db.getLong("ls", 0L); lastDown = db.getFloat("ld", -1f)
+        val scanned = JSONObject(db.getString("networkScans", "{}") ?: "{}")
+        scanned.keys().forEach { networkScans[it] = scanned.getLong(it) }
         meta.putAll(nextMeta); speeds.addAll(nextSpeeds); heat.putAll(nextHeat); heatSpeed.putAll(nextHeatSpeed)
         sp = db
     }
@@ -89,44 +92,51 @@ object Store {
             hs.put(k, ho)
         }
         val a = JSONArray()
-        for (s in speeds) a.put(JSONObject().put("t", s.t).put("d", s.down).put("u", s.up).put("p", s.ping))
+        for (s in speeds) a.put(JSONObject().put("t", s.t).put("d", s.down).put("u", s.up).put("p", s.ping).put("network", s.networkId ?: ""))
         sp.edit().putString("meta", o.toString()).putString("heat", hj.toString()).putString("heatspeed", hs.toString()).putString("speeds", a.toString())
             .putInt("mode", mode).putInt("accent", accent).putInt("mon", monitorMin).apply()
     }
 
     fun touch() { save(); tick++ }
 
-    fun setLast(c: Int) {
+    fun setLast(c: Int, networkId: String? = null) {
         lastCount = c
         lastScan = System.currentTimeMillis()
-        sp.edit().putInt("lc", c).putLong("ls", lastScan).apply()
+        if (networkId != null) {
+            networkScans.remove(networkId)
+            networkScans[networkId] = lastScan
+            while (networkScans.size > 100) networkScans.remove(networkScans.keys.first())
+        }
+        sp.edit().putInt("lc", c).putLong("ls", lastScan).putString("networkScans", JSONObject(networkScans as Map<*, *>).toString()).apply()
+        tick++
     }
 
-    fun key(d: Device): String {
-        if (d.mac.isEmpty()) return d.ip
-        val canon = d.mac.lowercase(Locale.ROOT)
-        return when { meta.containsKey(canon) -> canon; meta.containsKey(d.mac) -> d.mac; else ->
-            meta.keys.firstOrNull { it.equals(canon, ignoreCase = true) } ?: canon }
-    }
+    fun scanAt(networkId: String?): Long? = networkScans[networkId]
+
+    fun key(d: Device) = scopedDeviceKey(d.networkId, d.mac.ifBlank { d.ip })
     fun metaFor(d: Device): Meta = meta.getOrPut(key(d)) { Meta(first = System.currentTimeMillis()) }
-    fun baseline(): Boolean = meta.values.any { it.trusted }
+    fun profileEntries(networkId: String): Map<String, Meta> = meta.asSequence()
+        .filter { it.key.startsWith("$networkId|") }.associate { it.key.substringAfter('|') to it.value }
+    fun baseline(networkId: String?): Boolean = networkId != null && profileEntries(networkId).values.any { it.trusted }
+
+    fun legacyTrusted(): Map<String, Meta> = meta.filter { '|' !in it.key && it.value.trusted }.mapValues { it.value.copy() }
 
     fun trustAll(ds: List<Device>) {
-        for (d in ds) metaFor(d).trusted = true
+        for (d in ds) if (d.networkId != null) metaFor(d).trusted = true
         touch()
     }
 
     /** Records sightings. Returns unknown devices not yet alerted (only once a baseline exists). */
     fun record(ds: List<Device>): List<Device> {
         val now = System.currentTimeMillis()
-        val base = baseline()
+        val bases = ds.mapNotNull { it.networkId }.distinct().associateWith(::baseline)
         val fresh = mutableListOf<Device>()
         for (d in ds) {
             val m = metaFor(d)
             if (m.first == 0L) m.first = now
             m.last = now
             if (d.mac.isNotEmpty() && m.mac.isEmpty()) m.mac = d.mac
-            if (base && !m.trusted && !m.alerted && !d.isSelf && !d.isGateway) {
+            if (bases[d.networkId] == true && !m.trusted && !m.alerted && !d.isSelf && !d.isGateway) {
                 m.alerted = true
                 fresh.add(d)
             }
@@ -143,8 +153,8 @@ object Store {
         touch()
     }
 
-    fun mergeBaseline(incoming: Map<String, Meta>) {
-        val matched = incoming.mapKeys { (id, _) -> meta.keys.firstOrNull { it.equals(id, ignoreCase = true) } ?: id }
+    fun mergeBaseline(networkId: String, incoming: Map<String, Meta>) {
+        val matched = incoming.mapKeys { (id, _) -> scopedDeviceKey(networkId, id) }
         val previous = matched.keys.associateWith { meta[it]?.copy() }
         try {
             for ((id, item) in matched) {
