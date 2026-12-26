@@ -1,0 +1,251 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="ns_000" formatted="false">"Appareils détectés sur votre réseau Wi-Fi ou local actuel."</string>
+    <string name="ns_001" formatted="false">"TOPOLOGIE DU RÉSEAU"</string>
+    <string name="ns_002" formatted="false">"Réseau indisponible"</string>
+    <string name="ns_003" formatted="false">"appareils détectés"</string>
+    <string name="ns_004" formatted="false">"Lancez une analyse des appareils pour remplir la carte."</string>
+    <string name="ns_005" formatted="false">"Appareils détectés"</string>
+    <string name="ns_006" formatted="false">"Routeur"</string>
+    <string name="ns_007" formatted="false">"Ce téléphone"</string>
+    <string name="ns_008" formatted="false">"Liste des appareils de confiance"</string>
+    <string name="ns_009" formatted="false">"Une liste de confiance est configurée"</string>
+    <string name="ns_010" formatted="false">"Marquez vos appareils habituels comme connus pour repérer les nouveaux"</string>
+    <string name="ns_011" formatted="false">"Analyse du réseau local"</string>
+    <string name="ns_012" formatted="false">"appareils trouvés"</string>
+    <string name="ns_013" formatted="false">"Aucun résultat pour le moment"</string>
+    <string name="ns_014" formatted="false">"Appareils inconnus"</string>
+    <string name="ns_015" formatted="false">"Aucun appareil inconnu lors de la dernière analyse"</string>
+    <string name="ns_016" formatted="false">"appareil(s) inconnu(s) détecté(s)"</string>
+    <string name="ns_017" formatted="false">"Pare-feu des applications"</string>
+    <string name="ns_018" formatted="false">"Le pare-feu VPN local est activé"</string>
+    <string name="ns_019" formatted="false">"Le pare-feu est désactivé"</string>
+    <string name="ns_020" formatted="false">"Vue d’ensemble de la sécurité de cet appareil et de son réseau local actuel."</string>
+    <string name="ns_021" formatted="false">"Vérifier les appareils inconnus"</string>
+    <string name="ns_022" formatted="false">"Pour aller plus loin, ouvrez Outils puis Vérification du routeur ou Pare-feu des applications."</string>
+    <string name="ns_023" formatted="false">"Cette liste de vérification locale ne garantit pas la sécurité de votre réseau."</string>
+    <string name="ns_024" formatted="false">"Appareils détectés récemment et mesures de trafic enregistrées."</string>
+    <string name="ns_025" formatted="false">"Mesures de trafic"</string>
+    <string name="ns_026" formatted="false">"mesures enregistrées"</string>
+    <string name="ns_027" formatted="false">"Ouvrez le compteur de trafic en direct pour commencer les mesures."</string>
+    <string name="ns_028" formatted="false">"Historique des appareils"</string>
+    <string name="ns_029" formatted="false">"Aucun historique. Analysez d’abord votre réseau."</string>
+    <string name="ns_030" formatted="false">"Première détection : "</string>
+    <string name="ns_031" formatted="false">"Dernière détection : "</string>
+    <string name="ns_032" formatted="false">"Connu"</string>
+    <string name="ns_033" formatted="false">"Inconnu"</string>
+    <string name="ns_034" formatted="false">"Bleu : téléchargement, orange : envoi (max. "</string>
+    <string name="ns_035" formatted="false">"Appareils"</string>
+    <string name="ns_036" formatted="false">"Caméras"</string>
+    <string name="ns_037" formatted="false">"Nom"</string>
+    <string name="ns_038" formatted="false">"Fabricant"</string>
+    <string name="ns_039" formatted="false">"Type"</string>
+    <string name="ns_040" formatted="false">"Cet appareil"</string>
+    <string name="ns_041" formatted="false">"Historique du débit Internet"</string>
+    <string name="ns_042" formatted="false">"Carte du signal"</string>
+    <string name="ns_043" formatted="false">"Carte du débit (Mbit/s)"</string>
+    <string name="ns_044" formatted="false">"Pare-feu : applications bloquées"</string>
+    <string name="ns_045" formatted="false">"Pare-feu local activé"</string>
+    <string name="ns_046" formatted="false">"Téléphone ou tablette"</string>
+    <string name="ns_047" formatted="false">"Téléviseur"</string>
+    <string name="ns_048" formatted="false">"Lecteur multimédia ou enceinte"</string>
+    <string name="ns_049" formatted="false">"Imprimante"</string>
+    <string name="ns_050" formatted="false">"Ordinateur"</string>
+    <string name="ns_051" formatted="false">"Appareil connecté"</string>
+    <string name="ns_052" formatted="false">"Caméra ou enregistreur"</string>
+    <string name="ns_053" formatted="false">"Type inconnu"</string>
+    <string name="ns_054" formatted="false">"Impossible d’ouvrir le stockage chiffré. Aucune donnée n’a été réinitialisée. Fermez NetScout, puis réessayez."</string>
+    <string name="ns_055" formatted="false">"Appareil inconnu sur votre réseau"</string>
+    <string name="ns_056" formatted="false">"Indisponible"</string>
+    <string name="ns_057" formatted="false">"Actif"</string>
+    <string name="ns_058" formatted="false">"En attente d’une règle active"</string>
+    <string name="ns_059" formatted="false">"Désactivé"</string>
+    <string name="ns_060" formatted="false">"Pare-feu"</string>
+    <string name="ns_061" formatted="false">"Un seul mode VPN local peut fonctionner à la fois. Changer de mode suspend les autres règles."</string>
+    <string name="ns_062" formatted="false">"Blocage par application"</string>
+    <string name="ns_063" formatted="false">"Domaines DNS"</string>
+    <string name="ns_064" formatted="false">"Bloque les domaines et sous-domaines listés dans le DNS du système. Les autres requêtes sont envoyées à Cloudflare via HTTPS. Le DNS propre aux applications, le DNS privé et les adresses IP directes ne sont pas couverts."</string>
+    <string name="ns_065" formatted="false">"Un domaine par ligne"</string>
+    <string name="ns_066" formatted="false">"Liste de domaines enregistrée."</string>
+    <string name="ns_067" formatted="false">"Saisissez un nom de domaine valide par ligne."</string>
+    <string name="ns_068" formatted="false">"Enregistrer les domaines"</string>
+    <string name="ns_069" formatted="false">"Seules les applications sélectionnées sont bloquées. Les horaires suivent l’heure du téléphone et s’appliquent lorsque le pare-feu fonctionne."</string>
+    <string name="ns_070" formatted="false">"Début HH:MM"</string>
+    <string name="ns_071" formatted="false">"Fin HH:MM"</string>
+    <string name="ns_072" formatted="false">"Saisissez deux heures différentes au format 24 h."</string>
+    <string name="ns_073" formatted="false">"Horaires enregistrés."</string>
+    <string name="ns_074" formatted="false">"Enregistrer les horaires"</string>
+    <string name="ns_075" formatted="false">"Rechercher des applications"</string>
+    <string name="ns_076" formatted="false">"Afficher les applications système"</string>
+    <string name="ns_077" formatted="false">"Horaires quotidiens"</string>
+    <string name="ns_078" formatted="false">"Tentatives bloquées"</string>
+    <string name="ns_079" formatted="false">"Effacer le journal"</string>
+    <string name="ns_080" formatted="false">"Pour voir quelles applications consomment vos données, autorisez NetScout à accéder aux données d’utilisation. Revenez ensuite et appuyez sur le deuxième bouton."</string>
+    <string name="ns_081" formatted="false">"Ouvrir les paramètres d’accès"</string>
+    <string name="ns_082" formatted="false">"Accès activé"</string>
+    <string name="ns_083" formatted="false">"Alerte quotidienne de données mobiles"</string>
+    <string name="ns_084" formatted="false">"Utilise les estimations d’Android. Les alertes peuvent être retardées et ne bloquent jamais le trafic."</string>
+    <string name="ns_085" formatted="false">"Aujourd’hui"</string>
+    <string name="ns_086" formatted="false">"7 jours"</string>
+    <string name="ns_087" formatted="false">"30 jours"</string>
+    <string name="ns_088" formatted="false">"Touchez une application pour la bloquer ou la débloquer dans le pare-feu."</string>
+    <string name="ns_089" formatted="false">"Données mobiles "</string>
+    <string name="ns_090" formatted="false">"Repère des balises (AirTag, Tile, SmartTag) et des signaux Wi-Fi suspects. Une balise détectée pendant plus de dix minutes reçoit une alerte plus visible. Un signal n’est pas une preuve de suivi."</string>
+    <string name="ns_091" formatted="false">"Arrêter la surveillance"</string>
+    <string name="ns_092" formatted="false">"Démarrer la surveillance"</string>
+    <string name="ns_093" formatted="false">"Rien de suspect pour le moment."</string>
+    <string name="ns_094" formatted="false">"Alerte"</string>
+    <string name="ns_095" formatted="false">"Avertissement"</string>
+    <string name="ns_096" formatted="false">"Information"</string>
+    <string name="ns_097" formatted="false">"détecté depuis "</string>
+    <string name="ns_098" formatted="false">" min"</string>
+    <string name="ns_099" formatted="false">"Repère les caméras IP et enregistreurs vidéo sur ce Wi-Fi sans essayer de s’y connecter avec un mot de passe. Les appareils hors ligne ou sur le réseau mobile ne sont pas détectés."</string>
+    <string name="ns_100" formatted="false">"Rechercher des caméras"</string>
+    <string name="ns_101" formatted="false">"Aucune caméra trouvée sur ce réseau."</string>
+    <string name="ns_102" formatted="false">"Ouvrir"</string>
+    <string name="ns_103" formatted="false">"Envoyé : "</string>
+    <string name="ns_104" formatted="false">"Envoyez des fichiers à un appareil exécutant NetScout sur le même Wi-Fi. Le destinataire active le mode Réception et accepte chaque fichier. Les fichiers ne sont pas chiffrés sur le réseau local."</string>
+    <string name="ns_105" formatted="false">"Mode Réception"</string>
+    <string name="ns_106" formatted="false">"Appareils à proximité"</string>
+    <string name="ns_107" formatted="false">"Aucun appareil trouvé. Demandez au destinataire d’activer le mode Réception ou saisissez son adresse IP ci-dessous."</string>
+    <string name="ns_108" formatted="false">"Adresse IP du destinataire"</string>
+    <string name="ns_109" formatted="false">"Choisir et envoyer les fichiers"</string>
+    <string name="ns_110" formatted="false">"Fichiers reçus"</string>
+    <string name="ns_111" formatted="false">"Fichier entrant"</string>
+    <string name="ns_112" formatted="false">"Accepter"</string>
+    <string name="ns_113" formatted="false">"Refuser"</string>
+    <string name="ns_114" formatted="false">"Ce test accepte uniquement HTTPS."</string>
+    <string name="ns_115" formatted="false">"Même nom, paramètres de sécurité différents"</string>
+    <string name="ns_116" formatted="false">"Réseau ouvert au nom inhabituel"</string>
+    <string name="ns_117" formatted="false">"Plusieurs noms inhabituels provenant du même émetteur"</string>
+    <string name="ns_118" formatted="false">"Chiffrement faible (WEP)"</string>
+    <string name="ns_119" formatted="false">"Balise Localiser de type AirTag"</string>
+    <string name="ns_120" formatted="false">"Balise Tile"</string>
+    <string name="ns_121" formatted="false">"Samsung SmartTag"</string>
+    <string name="ns_122" formatted="false">"Adresse privée aléatoire"</string>
+    <string name="ns_123" formatted="false">"appareils"</string>
+    <string name="ns_124" formatted="false">"Toucher pour analyser"</string>
+    <string name="ns_125" formatted="false">"Aucun Wi-Fi"</string>
+    <string name="ns_126" formatted="false">"Analyse en cours…"</string>
+    <string name="ns_127" formatted="false">"Sauvegarde enregistrée."</string>
+    <string name="ns_128" formatted="false">"Impossible d’enregistrer la sauvegarde."</string>
+    <string name="ns_129" formatted="false">"Cette sauvegarde ne contient aucun appareil de confiance."</string>
+    <string name="ns_130" formatted="false">"Sauvegarde invalide. Aucun appareil n’a été modifié."</string>
+    <string name="ns_131" formatted="false">"Sauvegarde des appareils de confiance"</string>
+    <string name="ns_132" formatted="false">"Exporter"</string>
+    <string name="ns_133" formatted="false">"Importer"</string>
+    <string name="ns_134" formatted="false">"Exporter les appareils de confiance ?"</string>
+    <string name="ns_135" formatted="false">"La sauvegarde n’est pas chiffrée. Elle contient des adresses, des noms et des notes. Enregistrez-la dans un endroit privé."</string>
+    <string name="ns_136" formatted="false">"Choisir un emplacement"</string>
+    <string name="ns_137" formatted="false">"Annuler"</string>
+    <string name="ns_138" formatted="false">"Importez uniquement une sauvegarde fiable. Les noms et notes existants sont conservés. Les appareils importés sont marqués comme connus."</string>
+    <string name="ns_139" formatted="false">"Appareils de confiance importés."</string>
+    <string name="ns_140" formatted="false">"Échec de l’importation. Aucun appareil n’a été modifié."</string>
+    <string name="ns_141" formatted="false">"VUE D’ENSEMBLE DU RÉSEAU"</string>
+    <string name="ns_142" formatted="false">"Analyse en cours"</string>
+    <string name="ns_143" formatted="false">"Analyser"</string>
+    <string name="ns_144" formatted="false">"Aucune passerelle"</string>
+    <string name="ns_145" formatted="false">"Connectez-vous au Wi-Fi pour analyser votre réseau local"</string>
+    <string name="ns_146" formatted="false">"Rechercher par IP, nom, adresse MAC ou fabricant"</string>
+    <string name="ns_147" formatted="false">"Effacer"</string>
+    <string name="ns_148" formatted="false">"Marquer tous les appareils comme connus"</string>
+    <string name="ns_149" formatted="false">"📷 Caméra"</string>
+    <string name="ns_150" formatted="false">"⚠ Appareil inconnu"</string>
+    <string name="ns_151" formatted="false">"Première détection"</string>
+    <string name="ns_152" formatted="false">"Dernière détection"</string>
+    <string name="ns_153" formatted="false">"Surnom"</string>
+    <string name="ns_154" formatted="false">"Note"</string>
+    <string name="ns_155" formatted="false">"Appareil connu"</string>
+    <string name="ns_156" formatted="false">"Aucun port ouvert détecté"</string>
+    <string name="ns_157" formatted="false">"Ports"</string>
+    <string name="ns_158" formatted="false">"Alertes de consommation"</string>
+    <string name="ns_159" formatted="false">"Seuil de données mobiles atteint"</string>
+    <string name="ns_160" formatted="false">"Mesurer le débit"</string>
+    <string name="ns_161" formatted="false">"Adresse IP publique"</string>
+    <string name="ns_162" formatted="false">"Latence"</string>
+    <string name="ns_163" formatted="false">"Résolution DNS"</string>
+    <string name="ns_164" formatted="false">"Téléchargement"</string>
+    <string name="ns_165" formatted="false">"Envoi"</string>
+    <string name="ns_166" formatted="false">"Tests de débit programmés"</string>
+    <string name="ns_167" formatted="false">"Désactivés par défaut. Les tests utilisent Cloudflare et s’exécutent uniquement sur un réseau Wi-Fi non limité."</string>
+    <string name="ns_168" formatted="false">"Historique (téléchargement et envoi)"</string>
+    <string name="ns_169" formatted="false">"Signal"</string>
+    <string name="ns_170" formatted="false">"Débit"</string>
+    <string name="ns_171" formatted="false">"Dessinez votre logement sur une grille. Placez-vous dans une zone, touchez la case correspondante et restez immobile. Le signal prend deux secondes ; le débit lance un court téléchargement. Appuyez longuement pour effacer une case."</string>
+    <string name="ns_172" formatted="false">"Mesure en cours… ne bougez pas"</string>
+    <string name="ns_173" formatted="false">"Case sélectionnée : "</string>
+    <string name="ns_174" formatted="false">"Faible"</string>
+    <string name="ns_175" formatted="false">"Lent"</string>
+    <string name="ns_176" formatted="false">"Fort"</string>
+    <string name="ns_177" formatted="false">"Rapide"</string>
+    <string name="ns_178" formatted="false">"Cases : "</string>
+    <string name="ns_179" formatted="false">"Moyenne : "</string>
+    <string name="ns_180" formatted="false">"Minimum : "</string>
+    <string name="ns_181" formatted="false">"Remplir les cases vides par estimation"</string>
+    <string name="ns_182" formatted="false">"Effacer cette carte"</string>
+    <string name="ns_183" formatted="false">"Créer un code PIN"</string>
+    <string name="ns_184" formatted="false">"Déverrouiller NetScout"</string>
+    <string name="ns_185" formatted="false">"Code PIN incorrect."</string>
+    <string name="ns_186" formatted="false">"Trop de tentatives. Réessayez dans une minute."</string>
+    <string name="ns_187" formatted="false">"Choisissez de 6 à 12 chiffres. Conservez votre code dans un endroit sûr : il ne peut pas être récupéré."</string>
+    <string name="ns_188" formatted="false">"Code PIN"</string>
+    <string name="ns_189" formatted="false">"Confirmer le code PIN"</string>
+    <string name="ns_190" formatted="false">"Thème"</string>
+    <string name="ns_191" formatted="false">"Système"</string>
+    <string name="ns_192" formatted="false">"Clair"</string>
+    <string name="ns_193" formatted="false">"Sombre"</string>
+    <string name="ns_194" formatted="false">"Couleur d’accentuation"</string>
+    <string name="ns_195" formatted="false">"Alertes d’appareils inconnus"</string>
+    <string name="ns_196" formatted="false">"Marquez d’abord vos appareils habituels comme connus dans l’onglet Appareils. Une notification signale ensuite les nouveaux appareils inconnus."</string>
+    <string name="ns_197" formatted="false">"Exporter un rapport"</string>
+    <string name="ns_198" formatted="false">"Analyse des ports"</string>
+    <string name="ns_199" formatted="false">"Vérification HTTPS"</string>
+    <string name="ns_200" formatted="false">"Vérification de la sécurité du routeur"</string>
+    <string name="ns_201" formatted="false">"Recherche Bluetooth LE"</string>
+    <string name="ns_202" formatted="false">"Calcul de sous-réseau"</string>
+    <string name="ns_203" formatted="false">"Inspection de certificat TLS"</string>
+    <string name="ns_204" formatted="false">"Identification des services"</string>
+    <string name="ns_205" formatted="false">"Mesure de la rapidité DNS"</string>
+    <string name="ns_206" formatted="false">"Meilleur canal Wi-Fi"</string>
+    <string name="ns_207" formatted="false">"Informations sur une adresse IP"</string>
+    <string name="ns_208" formatted="false">"Fabricant d’une adresse MAC"</string>
+    <string name="ns_209" formatted="false">"Compteur de trafic en direct"</string>
+    <string name="ns_210" formatted="false">"Carte du signal et du débit"</string>
+    <string name="ns_211" formatted="false">"Consommation par application"</string>
+    <string name="ns_212" formatted="false">"Détection de signaux suspects"</string>
+    <string name="ns_213" formatted="false">"Recherche de caméras"</string>
+    <string name="ns_214" formatted="false">"Topologie du réseau"</string>
+    <string name="ns_215" formatted="false">"Centre de sécurité"</string>
+    <string name="ns_216" formatted="false">"Historique du réseau"</string>
+    <string name="ns_217" formatted="false">"Partage de fichiers (LAN)"</string>
+    <string name="ns_218" formatted="false">"Générateur de mots de passe"</string>
+    <string name="ns_219" formatted="false">"Vue d’ensemble du réseau"</string>
+    <string name="ns_220" formatted="false">"Sécurité et confidentialité"</string>
+    <string name="ns_221" formatted="false">"Partage"</string>
+    <string name="ns_222" formatted="false">"Cartes et analyse Wi-Fi"</string>
+    <string name="ns_223" formatted="false">"Outils réseau"</string>
+    <string name="ns_224" formatted="false">"Lancer"</string>
+    <string name="ns_225" formatted="false">"IP (vide = mon adresse)"</string>
+    <string name="ns_226" formatted="false">"Hôte ou adresse"</string>
+    <string name="ns_227" formatted="false" tools:ignore="TypographyDashes">"Ports (par ex. 1-1024,8080)"</string>
+    <string name="ns_228" formatted="false">"Port"</string>
+    <string name="ns_229" formatted="false">"Longueur : "</string>
+    <string name="ns_230" formatted="false">"Générer"</string>
+    <string name="ns_231" formatted="false">"Robustesse : "</string>
+    <string name="ns_232" formatted="false">"Copier"</string>
+    <string name="ns_233" formatted="false">"Analyser (8 s)"</string>
+    <string name="ns_234" formatted="false">"Pas de connexion Wi-Fi"</string>
+    <string name="ns_235" formatted="false">"Nom du réseau"</string>
+    <string name="ns_236" formatted="false">"Adresse IP"</string>
+    <string name="ns_237" formatted="false">"Débit de liaison"</string>
+    <string name="ns_238" formatted="false">"Fréquence"</string>
+    <string name="ns_239" formatted="false">"Adresse IPv6"</string>
+    <string name="ns_240" formatted="false">"Passerelle IPv6"</string>
+    <string name="ns_241" formatted="false">"Rechercher les réseaux à proximité"</string>
+    <string name="ns_242" formatted="false">"Occupation des canaux : "</string>
+    <string name="ns_243" formatted="false">"Outils"</string>
+    <string name="ns_244" formatted="false">"Wi-Fi"</string>
+    <string name="ns_245" formatted="false">"Internet"</string>
+    <string name="ns_246" formatted="false">"Réglages"</string>
+    <string name="ns_247" formatted="false">"NetScout"</string>
+    <string name="ns_248" formatted="false">"Analyser le réseau local"</string>
+</resources>

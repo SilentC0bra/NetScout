@@ -1,0 +1,4 @@
+<resources>
+    <style name="Theme.NetScout" parent="android:Theme.DeviceDefault.NoActionBar" />
+    <color name="ic_bg">#0B3D91</color>
+</resources>

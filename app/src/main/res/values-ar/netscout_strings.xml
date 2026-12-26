@@ -1,0 +1,251 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="ns_000" formatted="false">"عرض محلي للأجهزة التي تم اكتشافها على شبكة Wi-Fi/LAN الحالية."</string>
+    <string name="ns_001" formatted="false">"خريطة الشبكة"</string>
+    <string name="ns_002" formatted="false">"الشبكة غير متاحة"</string>
+    <string name="ns_003" formatted="false">"أجهزة مكتشفة"</string>
+    <string name="ns_004" formatted="false">"قم بفحص الأجهزة أولاً لعرض الخريطة."</string>
+    <string name="ns_005" formatted="false">"الأجهزة المكتشفة"</string>
+    <string name="ns_006" formatted="false">"الراوتر"</string>
+    <string name="ns_007" formatted="false">"هذا الهاتف"</string>
+    <string name="ns_008" formatted="false">"قائمة الأجهزة الموثوقة"</string>
+    <string name="ns_009" formatted="false">"تم إعداد قائمة الأجهزة الموثوقة"</string>
+    <string name="ns_010" formatted="false">"اعتبر أجهزتك الحالية معروفة لاكتشاف الأجهزة الجديدة"</string>
+    <string name="ns_011" formatted="false">"فحص الشبكة المحلية"</string>
+    <string name="ns_012" formatted="false">"أجهزة مكتشفة"</string>
+    <string name="ns_013" formatted="false">"لا توجد نتائج فحص بعد"</string>
+    <string name="ns_014" formatted="false">"الأجهزة غير المعروفة"</string>
+    <string name="ns_015" formatted="false">"لا توجد أجهزة غير موثوقة في آخر فحص"</string>
+    <string name="ns_016" formatted="false">"أجهزة غير موثوقة"</string>
+    <string name="ns_017" formatted="false">"جدار ناري للتطبيقات"</string>
+    <string name="ns_018" formatted="false">"جدار VPN المحلي مفعّل"</string>
+    <string name="ns_019" formatted="false">"الجدار الناري متوقف حالياً"</string>
+    <string name="ns_020" formatted="false">"نظرة أمنية عملية لهذا الهاتف وشبكته المحلية الحالية."</string>
+    <string name="ns_021" formatted="false">"راجع الأجهزة غير المعروفة"</string>
+    <string name="ns_022" formatted="false">"للفحوصات المتقدمة، افتح الأدوات ← فحص أمان الراوتر أو جدار التطبيقات."</string>
+    <string name="ns_023" formatted="false">"ملاحظة: هذه قائمة فحص محلية وليست ضماناً بأن الشبكة آمنة."</string>
+    <string name="ns_024" formatted="false">"آخر مرات ظهور الأجهزة وعينات حركة الشبكة المحفوظة."</string>
+    <string name="ns_025" formatted="false">"عينات حركة الشبكة"</string>
+    <string name="ns_026" formatted="false">"عينات محفوظة"</string>
+    <string name="ns_027" formatted="false">"افتح عدّاد حركة الشبكة المباشر لبدء جمع العينات."</string>
+    <string name="ns_028" formatted="false">"سجل الأجهزة"</string>
+    <string name="ns_029" formatted="false">"لا يوجد سجل للأجهزة بعد. افحص الشبكة أولاً."</string>
+    <string name="ns_030" formatted="false">"أول ظهور: "</string>
+    <string name="ns_031" formatted="false">"آخر ظهور: "</string>
+    <string name="ns_032" formatted="false">"معروف"</string>
+    <string name="ns_033" formatted="false">"غير معروف"</string>
+    <string name="ns_034" formatted="false">"الأزرق: تحميل، البرتقالي: رفع (الأعلى "</string>
+    <string name="ns_035" formatted="false">"الأجهزة"</string>
+    <string name="ns_036" formatted="false">"كاميرات"</string>
+    <string name="ns_037" formatted="false">"الاسم"</string>
+    <string name="ns_038" formatted="false">"الشركة المصنّعة"</string>
+    <string name="ns_039" formatted="false">"النوع"</string>
+    <string name="ns_040" formatted="false">"هذا الجهاز"</string>
+    <string name="ns_041" formatted="false">"سجل سرعة الإنترنت"</string>
+    <string name="ns_042" formatted="false">"خريطة الإشارة"</string>
+    <string name="ns_043" formatted="false">"خريطة السرعة (Mbps)"</string>
+    <string name="ns_044" formatted="false">"الجدار الناري: التطبيقات المحجوبة"</string>
+    <string name="ns_045" formatted="false">"جدار الحماية المحلي مفعّل"</string>
+    <string name="ns_046" formatted="false">"هاتف / جهاز لوحي"</string>
+    <string name="ns_047" formatted="false">"تلفاز"</string>
+    <string name="ns_048" formatted="false">"جهاز وسائط / سماعة"</string>
+    <string name="ns_049" formatted="false">"طابعة"</string>
+    <string name="ns_050" formatted="false">"حاسوب"</string>
+    <string name="ns_051" formatted="false">"جهاز ذكي"</string>
+    <string name="ns_052" formatted="false">"كاميرا / مسجّل"</string>
+    <string name="ns_053" formatted="false">"نوع غير معروف"</string>
+    <string name="ns_054" formatted="false">"تعذّر فتح التخزين المشفّر. لم تُحذف أي بيانات. أغلق نت سكاوت وحاول مجدداً."</string>
+    <string name="ns_055" formatted="false">"جهاز غير معروف على شبكتك"</string>
+    <string name="ns_056" formatted="false">"غير متاح"</string>
+    <string name="ns_057" formatted="false">"نشط"</string>
+    <string name="ns_058" formatted="false">"في انتظار قاعدة نشطة"</string>
+    <string name="ns_059" formatted="false">"إيقاف"</string>
+    <string name="ns_060" formatted="false">"الجدار الناري"</string>
+    <string name="ns_061" formatted="false">"يعمل وضع VPN محلي واحد فقط في كل مرة. تبديل الوضع يوقف القواعد الأخرى مؤقتاً."</string>
+    <string name="ns_062" formatted="false">"حجب التطبيقات"</string>
+    <string name="ns_063" formatted="false">"نطاقات DNS"</string>
+    <string name="ns_064" formatted="false">"يحجب النطاقات المدرجة وفروعها في DNS العادي للنظام. تُرسل الطلبات الأخرى إلى كلاودفلير عبر HTTPS. قد تتجاوز التطبيقات التي تستخدم DNS خاصاً أو عنوان IP مباشراً هذا الحجب."</string>
+    <string name="ns_065" formatted="false">"نطاق واحد في كل سطر"</string>
+    <string name="ns_066" formatted="false">"تم حفظ قائمة النطاقات."</string>
+    <string name="ns_067" formatted="false">"أدخل أسماء نطاقات صالحة، واحداً في كل سطر."</string>
+    <string name="ns_068" formatted="false">"حفظ قائمة النطاقات"</string>
+    <string name="ns_069" formatted="false">"تُحجب التطبيقات المحددة فقط. تُتبع مواعيد الحجب اليومية بتوقيت هاتفك المحلي ما دامت خدمة الجدار الناري تعمل."</string>
+    <string name="ns_070" formatted="false">"البداية HH:MM"</string>
+    <string name="ns_071" formatted="false">"النهاية HH:MM"</string>
+    <string name="ns_072" formatted="false">"اضبط وقتين مختلفين بصيغة 24 ساعة."</string>
+    <string name="ns_073" formatted="false">"تم حفظ الجدول اليومي."</string>
+    <string name="ns_074" formatted="false">"حفظ الجدول اليومي"</string>
+    <string name="ns_075" formatted="false">"ابحث عن تطبيق"</string>
+    <string name="ns_076" formatted="false">"إظهار تطبيقات النظام"</string>
+    <string name="ns_077" formatted="false">"جدول يومي"</string>
+    <string name="ns_078" formatted="false">"محاولات اتصال محجوبة"</string>
+    <string name="ns_079" formatted="false">"مسح السجل"</string>
+    <string name="ns_080" formatted="false">"لمعرفة أي التطبيقات تستهلك بياناتك، فعّل \"الوصول إلى بيانات الاستخدام\" لـ NetScout، ثم ارجع واضغط الزر الثاني."</string>
+    <string name="ns_081" formatted="false">"فتح إعدادات الوصول"</string>
+    <string name="ns_082" formatted="false">"فعّلتها"</string>
+    <string name="ns_083" formatted="false">"تنبيه يومي لبيانات الهاتف"</string>
+    <string name="ns_084" formatted="false">"يعتمد على تقديرات أندرويد. قد تتأخر التنبيهات ولا تحجب الاتصال."</string>
+    <string name="ns_085" formatted="false">"اليوم"</string>
+    <string name="ns_086" formatted="false">"7 أيام"</string>
+    <string name="ns_087" formatted="false">"30 يوماً"</string>
+    <string name="ns_088" formatted="false">"اضغط على تطبيق لحجبه أو إلغاء حجبه في الجدار الناري."</string>
+    <string name="ns_089" formatted="false">"موبايل "</string>
+    <string name="ns_090" formatted="false">"يفحص حولك بحثاً عن متعقّبات (AirTag وTile وSmartTag) وواي فاي مشبوه (شبكات توأم مزيفة، فخاخ، فيض شبكات وهمية). اتركه يعمل أثناء تنقلك: المتعقّب الذي يبقى معك أكثر من 10 دقائق يُصعَّد تنبيهه. كشف فقط: لا يرسل شيئاً."</string>
+    <string name="ns_091" formatted="false">"إيقاف المراقبة"</string>
+    <string name="ns_092" formatted="false">"ابدأ المراقبة"</string>
+    <string name="ns_093" formatted="false">"لم يُعثر على شيء مشبوه حتى الآن."</string>
+    <string name="ns_094" formatted="false">"تنبيه"</string>
+    <string name="ns_095" formatted="false">"تحذير"</string>
+    <string name="ns_096" formatted="false">"معلومة"</string>
+    <string name="ns_097" formatted="false">"شوهد "</string>
+    <string name="ns_098" formatted="false">" د"</string>
+    <string name="ns_099" formatted="false">"يبحث عن كاميرات IP وأجهزة التسجيل DVR/NVR ومراقبات الأطفال على هذه الشبكة عبر اكتشاف ONVIF ومنافذ الفيديو (RTSP وغيره) وأسماء الشركات والأجهزة. لا يحاول تسجيل الدخول أبداً. الكاميرات التي تسجّل محلياً أو تعمل بالبيانات لن تظهر هنا."</string>
+    <string name="ns_100" formatted="false">"ابحث عن الكاميرات"</string>
+    <string name="ns_101" formatted="false">"لم يُعثر على كاميرات في هذه الشبكة."</string>
+    <string name="ns_102" formatted="false">"فتح"</string>
+    <string name="ns_103" formatted="false">"أُرسل: "</string>
+    <string name="ns_104" formatted="false">"أرسل ملفات إلى هاتف آخر يشغّل NetScout على نفس الواي فاي. على المستقبِل تفعيل وضع الاستقبال وقبول كل ملف. الملفات غير مشفّرة داخل الشبكة المحلية."</string>
+    <string name="ns_105" formatted="false">"وضع الاستقبال"</string>
+    <string name="ns_106" formatted="false">"الأجهزة القريبة"</string>
+    <string name="ns_107" formatted="false">"لا يوجد. اطلب من الجهاز الآخر تفعيل وضع الاستقبال، أو اكتب عنوان IP أدناه."</string>
+    <string name="ns_108" formatted="false">"عنوان IP للمستقبِل"</string>
+    <string name="ns_109" formatted="false">"اختر الملفات وأرسل"</string>
+    <string name="ns_110" formatted="false">"الملفات المستلمة"</string>
+    <string name="ns_111" formatted="false">"ملف وارد"</string>
+    <string name="ns_112" formatted="false">"قبول"</string>
+    <string name="ns_113" formatted="false">"رفض"</string>
+    <string name="ns_114" formatted="false">"هذا الفحص يدعم HTTPS فقط."</string>
+    <string name="ns_115" formatted="false">"نفس الاسم بتشفير مختلف"</string>
+    <string name="ns_116" formatted="false">"شبكة مفتوحة باسم يشبه الفخ"</string>
+    <string name="ns_117" formatted="false">"شبكات وهمية كثيرة من جهاز واحد"</string>
+    <string name="ns_118" formatted="false">"تشفير ضعيف (WEP)"</string>
+    <string name="ns_119" formatted="false">"متعقّب Find My (نوع AirTag)"</string>
+    <string name="ns_120" formatted="false">"متعقّب Tile"</string>
+    <string name="ns_121" formatted="false">"متعقّب Samsung SmartTag"</string>
+    <string name="ns_122" formatted="false">"عنوان عشوائي (خاص)"</string>
+    <string name="ns_123" formatted="false">"جهاز"</string>
+    <string name="ns_124" formatted="false">"اضغط للفحص"</string>
+    <string name="ns_125" formatted="false">"لا واي فاي"</string>
+    <string name="ns_126" formatted="false">"جارٍ الفحص…"</string>
+    <string name="ns_127" formatted="false">"تم حفظ النسخة الاحتياطية."</string>
+    <string name="ns_128" formatted="false">"تعذّر حفظ النسخة الاحتياطية."</string>
+    <string name="ns_129" formatted="false">"لا تحتوي النسخة على أجهزة موثوقة."</string>
+    <string name="ns_130" formatted="false">"النسخة غير صالحة. لم تتغير قائمة الأجهزة."</string>
+    <string name="ns_131" formatted="false">"نسخة احتياطية للأجهزة الموثوقة"</string>
+    <string name="ns_132" formatted="false">"تصدير"</string>
+    <string name="ns_133" formatted="false">"استيراد"</string>
+    <string name="ns_134" formatted="false">"تصدير الأجهزة الموثوقة؟"</string>
+    <string name="ns_135" formatted="false">"النسخة غير مشفّرة وتحتوي على عناوين الأجهزة وأسمائها وملاحظاتها. احفظها في مكان خاص."</string>
+    <string name="ns_136" formatted="false">"اختيار مكان الحفظ"</string>
+    <string name="ns_137" formatted="false">"إلغاء"</string>
+    <string name="ns_138" formatted="false">"استورد فقط نسخة تثق بها. ستبقى الملاحظات والأسماء الحالية، وستُعلّم الأجهزة المستوردة كموثوقة."</string>
+    <string name="ns_139" formatted="false">"تم استيراد الأجهزة الموثوقة."</string>
+    <string name="ns_140" formatted="false">"فشل الاستيراد. لم تتغير قائمة الأجهزة."</string>
+    <string name="ns_141" formatted="false">"نظرة عامة على الشبكة"</string>
+    <string name="ns_142" formatted="false">"جارٍ الفحص"</string>
+    <string name="ns_143" formatted="false">"فحص"</string>
+    <string name="ns_144" formatted="false">"لا يوجد راوتر"</string>
+    <string name="ns_145" formatted="false">"اتصل بالواي فاي لفحص شبكتك المحلية"</string>
+    <string name="ns_146" formatted="false">"ابحث بعنوان IP أو الاسم أو MAC أو الشركة"</string>
+    <string name="ns_147" formatted="false">"مسح"</string>
+    <string name="ns_148" formatted="false">"اعتبرها كلها معروفة"</string>
+    <string name="ns_149" formatted="false">"📷 كاميرا"</string>
+    <string name="ns_150" formatted="false">"⚠ جهاز غير معروف"</string>
+    <string name="ns_151" formatted="false">"أول ظهور"</string>
+    <string name="ns_152" formatted="false">"آخر ظهور"</string>
+    <string name="ns_153" formatted="false">"اسم مخصص"</string>
+    <string name="ns_154" formatted="false">"ملاحظة"</string>
+    <string name="ns_155" formatted="false">"جهاز معروف"</string>
+    <string name="ns_156" formatted="false">"لا توجد منافذ مفتوحة"</string>
+    <string name="ns_157" formatted="false">"المنافذ"</string>
+    <string name="ns_158" formatted="false">"تنبيهات الاستهلاك"</string>
+    <string name="ns_159" formatted="false">"تم بلوغ حد بيانات الهاتف"</string>
+    <string name="ns_160" formatted="false">"ابدأ اختبار السرعة"</string>
+    <string name="ns_161" formatted="false">"IP العام"</string>
+    <string name="ns_162" formatted="false">"زمن الاستجابة"</string>
+    <string name="ns_163" formatted="false">"زمن DNS"</string>
+    <string name="ns_164" formatted="false">"التحميل"</string>
+    <string name="ns_165" formatted="false">"الرفع"</string>
+    <string name="ns_166" formatted="false">"اختبارات سرعة مجدولة"</string>
+    <string name="ns_167" formatted="false">"متوقفة افتراضياً. تعمل على واي فاي غير محسوب فقط. يرسل الاختبار البيانات ويتلقاها عبر كلاودفلير."</string>
+    <string name="ns_168" formatted="false">"السجل (تحميل / رفع)"</string>
+    <string name="ns_169" formatted="false">"الإشارة"</string>
+    <string name="ns_170" formatted="false">"السرعة"</string>
+    <string name="ns_171" formatted="false">"تخيّل بيتك كشبكة. قف في مكان، اضغط على الخانة المقابلة له وابقَ ثابتاً. الإشارة تأخذ ثانيتين، والسرعة تجري اختبار تحميل قصيراً (نحو 4 ثوانٍ). اضغط مطولاً لحذف الخانة."</string>
+    <string name="ns_172" formatted="false">"جارٍ القياس… ابقَ ثابتاً"</string>
+    <string name="ns_173" formatted="false">"الخانة المحددة: "</string>
+    <string name="ns_174" formatted="false">"ضعيفة"</string>
+    <string name="ns_175" formatted="false">"بطيئة"</string>
+    <string name="ns_176" formatted="false">"قوية"</string>
+    <string name="ns_177" formatted="false">"سريعة"</string>
+    <string name="ns_178" formatted="false">"الخانات: "</string>
+    <string name="ns_179" formatted="false">"المتوسط: "</string>
+    <string name="ns_180" formatted="false">"الأسوأ: "</string>
+    <string name="ns_181" formatted="false">"تقدير الخانات الفارغة"</string>
+    <string name="ns_182" formatted="false">"مسح هذه الخريطة"</string>
+    <string name="ns_183" formatted="false">"إعداد رمز للتطبيق"</string>
+    <string name="ns_184" formatted="false">"فتح نت سكاوت"</string>
+    <string name="ns_185" formatted="false">"الرمز غير صحيح."</string>
+    <string name="ns_186" formatted="false">"محاولات كثيرة. انتظر دقيقة ثم أعد المحاولة."</string>
+    <string name="ns_187" formatted="false">"استعمل 6 إلى 12 رقماً. احفظ الرمز في مكان آمن؛ لا يمكن استعادته."</string>
+    <string name="ns_188" formatted="false">"الرمز"</string>
+    <string name="ns_189" formatted="false">"تأكيد الرمز"</string>
+    <string name="ns_190" formatted="false">"المظهر"</string>
+    <string name="ns_191" formatted="false">"النظام"</string>
+    <string name="ns_192" formatted="false">"فاتح"</string>
+    <string name="ns_193" formatted="false">"داكن"</string>
+    <string name="ns_194" formatted="false">"اللون الأساسي"</string>
+    <string name="ns_195" formatted="false">"تنبيه الأجهزة المتطفلة (فحص بالخلفية)"</string>
+    <string name="ns_196" formatted="false">"أولاً اعتبر أجهزتك الحالية معروفة (تبويب الأجهزة). بعدها أي جهاز جديد غير معروف سيصلك تنبيه عنه."</string>
+    <string name="ns_197" formatted="false">"تصدير تقرير"</string>
+    <string name="ns_198" formatted="false">"فاحص المنافذ"</string>
+    <string name="ns_199" formatted="false">"فحص HTTPS"</string>
+    <string name="ns_200" formatted="false">"فحص أمان الراوتر"</string>
+    <string name="ns_201" formatted="false">"ماسح بلوتوث BLE"</string>
+    <string name="ns_202" formatted="false">"حاسبة الشبكات الفرعية"</string>
+    <string name="ns_203" formatted="false">"فاحص شهادة SSL"</string>
+    <string name="ns_204" formatted="false">"قراءة بانر الخدمة"</string>
+    <string name="ns_205" formatted="false">"مقارنة سرعة خوادم DNS"</string>
+    <string name="ns_206" formatted="false">"أفضل قناة واي فاي"</string>
+    <string name="ns_207" formatted="false">"معلومات عنوان IP"</string>
+    <string name="ns_208" formatted="false">"الشركة المصنّعة للـMAC"</string>
+    <string name="ns_209" formatted="false">"عدّاد حركة الشبكة المباشر"</string>
+    <string name="ns_210" formatted="false">"خريطة الإشارة والسرعة في المنزل"</string>
+    <string name="ns_211" formatted="false">"استهلاك البيانات لكل تطبيق"</string>
+    <string name="ns_212" formatted="false">"رادار التجسس والمتعقّبات"</string>
+    <string name="ns_213" formatted="false">"كاشف الكاميرات"</string>
+    <string name="ns_214" formatted="false">"خريطة الشبكة"</string>
+    <string name="ns_215" formatted="false">"مركز الأمان"</string>
+    <string name="ns_216" formatted="false">"سجل الشبكة"</string>
+    <string name="ns_217" formatted="false">"مشاركة الملفات (الشبكة)"</string>
+    <string name="ns_218" formatted="false">"مولّد كلمات المرور"</string>
+    <string name="ns_219" formatted="false">"نظرة عامة على الشبكة"</string>
+    <string name="ns_220" formatted="false">"الحماية والخصوصية"</string>
+    <string name="ns_221" formatted="false">"المشاركة"</string>
+    <string name="ns_222" formatted="false">"خرائط وتحليل الواي فاي"</string>
+    <string name="ns_223" formatted="false">"أدوات الشبكة"</string>
+    <string name="ns_224" formatted="false">"تشغيل"</string>
+    <string name="ns_225" formatted="false">"IP (فارغ = الخاص بي)"</string>
+    <string name="ns_226" formatted="false">"العنوان"</string>
+    <string name="ns_227" formatted="false" tools:ignore="TypographyDashes">"المنافذ (مثال 1-1024,8080)"</string>
+    <string name="ns_228" formatted="false">"المنفذ"</string>
+    <string name="ns_229" formatted="false">"الطول: "</string>
+    <string name="ns_230" formatted="false">"توليد"</string>
+    <string name="ns_231" formatted="false">"القوة: "</string>
+    <string name="ns_232" formatted="false">"نسخ"</string>
+    <string name="ns_233" formatted="false">"فحص (8 ثوانٍ)"</string>
+    <string name="ns_234" formatted="false">"غير متصل بشبكة واي فاي"</string>
+    <string name="ns_235" formatted="false">"اسم الشبكة"</string>
+    <string name="ns_236" formatted="false">"عنوان IP"</string>
+    <string name="ns_237" formatted="false">"سرعة الاتصال"</string>
+    <string name="ns_238" formatted="false">"التردد"</string>
+    <string name="ns_239" formatted="false">"عنوان IPv6"</string>
+    <string name="ns_240" formatted="false">"بوابة IPv6"</string>
+    <string name="ns_241" formatted="false">"فحص الشبكات القريبة"</string>
+    <string name="ns_242" formatted="false">"استخدام القنوات: "</string>
+    <string name="ns_243" formatted="false">"الأدوات"</string>
+    <string name="ns_244" formatted="false">"الواي فاي"</string>
+    <string name="ns_245" formatted="false">"الإنترنت"</string>
+    <string name="ns_246" formatted="false">"الإعدادات"</string>
+    <string name="ns_247" formatted="false">"نت سكاوت"</string>
+    <string name="ns_248" formatted="false">"فحص الشبكة المحلية"</string>
+</resources>

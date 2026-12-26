@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wifi_scan_running">جارٍ البحث عن الشبكات القريبة…</string>
+    <string name="wifi_scan_permission">اسمح لـ NetScout بالوصول إلى الموقع من الإعدادات. على أندرويد 12 أو أحدث، اختر الموقع الدقيق، ثم أعد المحاولة.</string>
+    <string name="wifi_scan_location_off">فعّل الموقع في إعدادات أندرويد ثم أعد المحاولة.</string>
+    <string name="wifi_scan_wifi_off">شغّل الواي فاي ثم أعد المحاولة. لا يلزم الاتصال بأي شبكة.</string>
+    <string name="wifi_scan_unavailable">البحث عن شبكات الواي فاي غير متاح على هذا الجهاز.</string>
+    <string name="wifi_scan_cached">هذه آخر نتائج حفظها أندرويد. لا توجد نتائج جديدة.</string>
+    <string name="wifi_scan_not_started">لم يبدأ أندرويد البحث. ربما قيّد عدد مرات البحث. انتظر قليلاً ثم أعد المحاولة.</string>
+    <string name="wifi_scan_failed">لم يتمكن أندرويد من إكمال البحث عن الشبكات. أعد المحاولة بعد قليل.</string>
+    <string name="wifi_scan_timeout">لم يرسل أندرويد نتائج جديدة في الوقت المحدد. أعد المحاولة بعد قليل.</string>
+    <string name="wifi_scan_empty">لم يتم العثور على شبكات واي فاي قريبة.</string>
+    <string name="wifi_scan_settings">فتح الإعدادات</string>
+    <string name="wifi_scan_hidden">(مخفية)</string>
+</resources>

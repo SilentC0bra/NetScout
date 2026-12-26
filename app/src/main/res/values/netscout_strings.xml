@@ -1,0 +1,251 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="ns_000" formatted="false">"A local view of devices discovered in your current Wi-Fi/LAN."</string>
+    <string name="ns_001" formatted="false">"NETWORK TOPOLOGY"</string>
+    <string name="ns_002" formatted="false">"Network unavailable"</string>
+    <string name="ns_003" formatted="false">"devices discovered"</string>
+    <string name="ns_004" formatted="false">"Run a device scan first to populate the map."</string>
+    <string name="ns_005" formatted="false">"Discovered devices"</string>
+    <string name="ns_006" formatted="false">"Router"</string>
+    <string name="ns_007" formatted="false">"This phone"</string>
+    <string name="ns_008" formatted="false">"Trusted device baseline"</string>
+    <string name="ns_009" formatted="false">"A trusted baseline is configured"</string>
+    <string name="ns_010" formatted="false">"Mark your current devices as known to detect newcomers"</string>
+    <string name="ns_011" formatted="false">"Local network scan"</string>
+    <string name="ns_012" formatted="false">"devices found"</string>
+    <string name="ns_013" formatted="false">"No scan results yet"</string>
+    <string name="ns_014" formatted="false">"Unknown devices"</string>
+    <string name="ns_015" formatted="false">"No untrusted devices in the latest scan"</string>
+    <string name="ns_016" formatted="false">"untrusted device(s) found"</string>
+    <string name="ns_017" formatted="false">"App firewall"</string>
+    <string name="ns_018" formatted="false">"Local VPN firewall is enabled"</string>
+    <string name="ns_019" formatted="false">"Firewall is currently off"</string>
+    <string name="ns_020" formatted="false">"A practical security overview for this device and its current local network."</string>
+    <string name="ns_021" formatted="false">"Review unknown devices"</string>
+    <string name="ns_022" formatted="false">"For deeper checks, open Tools → Router security check or App firewall."</string>
+    <string name="ns_023" formatted="false">"Note: this is a local checklist, not a guarantee that the network is secure."</string>
+    <string name="ns_024" formatted="false">"Recent device sightings and saved traffic samples."</string>
+    <string name="ns_025" formatted="false">"Traffic samples"</string>
+    <string name="ns_026" formatted="false">"saved samples"</string>
+    <string name="ns_027" formatted="false">"Open Live traffic meter to begin collecting samples."</string>
+    <string name="ns_028" formatted="false">"Device history"</string>
+    <string name="ns_029" formatted="false">"No device history yet. Scan your network first."</string>
+    <string name="ns_030" formatted="false">"First seen: "</string>
+    <string name="ns_031" formatted="false">"Last seen: "</string>
+    <string name="ns_032" formatted="false">"Known"</string>
+    <string name="ns_033" formatted="false">"Unknown"</string>
+    <string name="ns_034" formatted="false">"Blue: download, orange: upload (max "</string>
+    <string name="ns_035" formatted="false">"Devices"</string>
+    <string name="ns_036" formatted="false">"Cameras"</string>
+    <string name="ns_037" formatted="false">"Name"</string>
+    <string name="ns_038" formatted="false">"Vendor"</string>
+    <string name="ns_039" formatted="false">"Type"</string>
+    <string name="ns_040" formatted="false">"This device"</string>
+    <string name="ns_041" formatted="false">"Internet speed history"</string>
+    <string name="ns_042" formatted="false">"Signal map"</string>
+    <string name="ns_043" formatted="false">"Speed map (Mbps)"</string>
+    <string name="ns_044" formatted="false">"Firewall: blocked apps"</string>
+    <string name="ns_045" formatted="false">"Local firewall is on"</string>
+    <string name="ns_046" formatted="false">"Phone / tablet"</string>
+    <string name="ns_047" formatted="false">"TV"</string>
+    <string name="ns_048" formatted="false">"Media / speaker"</string>
+    <string name="ns_049" formatted="false">"Printer"</string>
+    <string name="ns_050" formatted="false">"Computer"</string>
+    <string name="ns_051" formatted="false">"Smart device"</string>
+    <string name="ns_052" formatted="false">"Camera / recorder"</string>
+    <string name="ns_053" formatted="false">"Unknown type"</string>
+    <string name="ns_054" formatted="false">"Encrypted storage could not be opened. No data was reset. Close NetScout and try again."</string>
+    <string name="ns_055" formatted="false">"Unknown device on your network"</string>
+    <string name="ns_056" formatted="false">"Unavailable"</string>
+    <string name="ns_057" formatted="false">"Active"</string>
+    <string name="ns_058" formatted="false">"Waiting for an active rule"</string>
+    <string name="ns_059" formatted="false">"Off"</string>
+    <string name="ns_060" formatted="false">"Firewall"</string>
+    <string name="ns_061" formatted="false">"Only one local VPN mode can run at a time. Changing modes pauses the other rules."</string>
+    <string name="ns_062" formatted="false">"App blocks"</string>
+    <string name="ns_063" formatted="false">"DNS domains"</string>
+    <string name="ns_064" formatted="false">"Blocks listed domains and subdomains in ordinary system DNS. Other lookups are sent to Cloudflare over HTTPS. Apps using their own DNS, private DNS, or direct IPs may bypass this filter."</string>
+    <string name="ns_065" formatted="false">"One domain per line"</string>
+    <string name="ns_066" formatted="false">"Domain list saved."</string>
+    <string name="ns_067" formatted="false">"Enter valid domain names, one per line."</string>
+    <string name="ns_068" formatted="false">"Save domain list"</string>
+    <string name="ns_069" formatted="false">"Only selected apps are blocked. Use a daily schedule in your phone\'s local time; schedules apply while the firewall service is running."</string>
+    <string name="ns_070" formatted="false">"Start HH:MM"</string>
+    <string name="ns_071" formatted="false">"End HH:MM"</string>
+    <string name="ns_072" formatted="false">"Set two different times in 24-hour format."</string>
+    <string name="ns_073" formatted="false">"Daily schedule saved."</string>
+    <string name="ns_074" formatted="false">"Save daily schedule"</string>
+    <string name="ns_075" formatted="false">"Search apps"</string>
+    <string name="ns_076" formatted="false">"Show system apps"</string>
+    <string name="ns_077" formatted="false">"Daily schedule"</string>
+    <string name="ns_078" formatted="false">"Blocked attempts"</string>
+    <string name="ns_079" formatted="false">"Clear log"</string>
+    <string name="ns_080" formatted="false">"To see which apps use your data, allow \"Usage access\" for NetScout, then come back and tap the second button."</string>
+    <string name="ns_081" formatted="false">"Open usage access settings"</string>
+    <string name="ns_082" formatted="false">"I enabled it"</string>
+    <string name="ns_083" formatted="false">"Daily mobile data alert"</string>
+    <string name="ns_084" formatted="false">"Uses Android\'s estimates. Alerts may run late and never block traffic."</string>
+    <string name="ns_085" formatted="false">"Today"</string>
+    <string name="ns_086" formatted="false">"7 days"</string>
+    <string name="ns_087" formatted="false">"30 days"</string>
+    <string name="ns_088" formatted="false">"Tap an app to block or unblock it in the firewall."</string>
+    <string name="ns_089" formatted="false">"Mobile "</string>
+    <string name="ns_090" formatted="false">"Looks around you for trackers (AirTag, Tile, SmartTag) and suspicious Wi-Fi (fake twins, honeypots, fake-network floods). Keep it running while you move: a tracker that stays with you for 10+ minutes is escalated. Detection only: nothing is transmitted."</string>
+    <string name="ns_091" formatted="false">"Stop watching"</string>
+    <string name="ns_092" formatted="false">"Start watching"</string>
+    <string name="ns_093" formatted="false">"Nothing suspicious found so far."</string>
+    <string name="ns_094" formatted="false">"Alert"</string>
+    <string name="ns_095" formatted="false">"Warning"</string>
+    <string name="ns_096" formatted="false">"Info"</string>
+    <string name="ns_097" formatted="false">"seen "</string>
+    <string name="ns_098" formatted="false">" min"</string>
+    <string name="ns_099" formatted="false">"Finds IP cameras, DVR/NVR recorders and baby monitors on this Wi-Fi using ONVIF discovery, video ports (RTSP etc.), vendor names and device names. It never tries to log in. Cameras that record locally or use mobile data will not appear here."</string>
+    <string name="ns_100" formatted="false">"Scan for cameras"</string>
+    <string name="ns_101" formatted="false">"No cameras found on this network."</string>
+    <string name="ns_102" formatted="false">"Open"</string>
+    <string name="ns_103" formatted="false">"Sent: "</string>
+    <string name="ns_104" formatted="false">"Send files to another phone or computer running NetScout on the same Wi-Fi. The receiver must turn on Receive mode and accept every file. Files are not encrypted on the local network."</string>
+    <string name="ns_105" formatted="false">"Receive mode"</string>
+    <string name="ns_106" formatted="false">"Nearby devices"</string>
+    <string name="ns_107" formatted="false">"None found. Ask the other device to turn on Receive mode, or type its IP below."</string>
+    <string name="ns_108" formatted="false">"Receiver IP"</string>
+    <string name="ns_109" formatted="false">"Choose files and send"</string>
+    <string name="ns_110" formatted="false">"Received files"</string>
+    <string name="ns_111" formatted="false">"Incoming file"</string>
+    <string name="ns_112" formatted="false">"Accept"</string>
+    <string name="ns_113" formatted="false">"Decline"</string>
+    <string name="ns_114" formatted="false">"Only HTTPS is supported by this check."</string>
+    <string name="ns_115" formatted="false">"Same name, different security"</string>
+    <string name="ns_116" formatted="false">"Open network with a honeypot-style name"</string>
+    <string name="ns_117" formatted="false">"Many fake-looking networks from one radio"</string>
+    <string name="ns_118" formatted="false">"Weak encryption (WEP)"</string>
+    <string name="ns_119" formatted="false">"Find My tracker (AirTag-type)"</string>
+    <string name="ns_120" formatted="false">"Tile tracker"</string>
+    <string name="ns_121" formatted="false">"Samsung SmartTag"</string>
+    <string name="ns_122" formatted="false">"Private (random) address"</string>
+    <string name="ns_123" formatted="false">"devices"</string>
+    <string name="ns_124" formatted="false">"Tap to scan"</string>
+    <string name="ns_125" formatted="false">"No Wi-Fi"</string>
+    <string name="ns_126" formatted="false">"Scanning…"</string>
+    <string name="ns_127" formatted="false">"Backup saved."</string>
+    <string name="ns_128" formatted="false">"Could not save the backup."</string>
+    <string name="ns_129" formatted="false">"This backup has no trusted devices."</string>
+    <string name="ns_130" formatted="false">"Invalid backup. No devices were changed."</string>
+    <string name="ns_131" formatted="false">"Trusted devices backup"</string>
+    <string name="ns_132" formatted="false">"Export"</string>
+    <string name="ns_133" formatted="false">"Import"</string>
+    <string name="ns_134" formatted="false">"Export trusted devices?"</string>
+    <string name="ns_135" formatted="false">"The backup is not encrypted. It contains device addresses, labels and notes. Save it somewhere private."</string>
+    <string name="ns_136" formatted="false">"Choose destination"</string>
+    <string name="ns_137" formatted="false">"Cancel"</string>
+    <string name="ns_138" formatted="false">"Only import a backup you trust. Existing notes and labels will be kept; imported devices will be marked trusted."</string>
+    <string name="ns_139" formatted="false">"Trusted devices imported."</string>
+    <string name="ns_140" formatted="false">"Import failed. No devices were changed."</string>
+    <string name="ns_141" formatted="false">"NETWORK OVERVIEW"</string>
+    <string name="ns_142" formatted="false">"Scanning"</string>
+    <string name="ns_143" formatted="false">"Scan"</string>
+    <string name="ns_144" formatted="false">"No gateway"</string>
+    <string name="ns_145" formatted="false">"Connect to Wi-Fi to scan your local network"</string>
+    <string name="ns_146" formatted="false">"Search devices by IP, name, MAC or vendor"</string>
+    <string name="ns_147" formatted="false">"Clear"</string>
+    <string name="ns_148" formatted="false">"Mark all as known"</string>
+    <string name="ns_149" formatted="false">"📷 Camera"</string>
+    <string name="ns_150" formatted="false">"⚠ Unknown device"</string>
+    <string name="ns_151" formatted="false">"First seen"</string>
+    <string name="ns_152" formatted="false">"Last seen"</string>
+    <string name="ns_153" formatted="false">"Nickname"</string>
+    <string name="ns_154" formatted="false">"Note"</string>
+    <string name="ns_155" formatted="false">"Known device"</string>
+    <string name="ns_156" formatted="false">"No open ports found"</string>
+    <string name="ns_157" formatted="false">"Ports"</string>
+    <string name="ns_158" formatted="false">"Usage alerts"</string>
+    <string name="ns_159" formatted="false">"Mobile data limit reached"</string>
+    <string name="ns_160" formatted="false">"Run speed test"</string>
+    <string name="ns_161" formatted="false">"Public IP"</string>
+    <string name="ns_162" formatted="false">"Latency"</string>
+    <string name="ns_163" formatted="false">"DNS lookup"</string>
+    <string name="ns_164" formatted="false">"Download"</string>
+    <string name="ns_165" formatted="false">"Upload"</string>
+    <string name="ns_166" formatted="false">"Scheduled speed tests"</string>
+    <string name="ns_167" formatted="false">"Off by default. Runs only on unmetered Wi-Fi. A test sends and receives data through Cloudflare."</string>
+    <string name="ns_168" formatted="false">"History (download / upload)"</string>
+    <string name="ns_169" formatted="false">"Signal"</string>
+    <string name="ns_170" formatted="false">"Speed"</string>
+    <string name="ns_171" formatted="false">"Draw your home as a grid. Stand in a spot, tap the matching cell and hold still. Signal takes 2 s; speed runs a short download test (about 4 s). Long-press a cell to delete it."</string>
+    <string name="ns_172" formatted="false">"Measuring… stand still"</string>
+    <string name="ns_173" formatted="false">"Selected cell: "</string>
+    <string name="ns_174" formatted="false">"Weak"</string>
+    <string name="ns_175" formatted="false">"Slow"</string>
+    <string name="ns_176" formatted="false">"Strong"</string>
+    <string name="ns_177" formatted="false">"Fast"</string>
+    <string name="ns_178" formatted="false">"Cells: "</string>
+    <string name="ns_179" formatted="false">"Average: "</string>
+    <string name="ns_180" formatted="false">"Worst: "</string>
+    <string name="ns_181" formatted="false">"Fill gaps (estimate)"</string>
+    <string name="ns_182" formatted="false">"Clear this map"</string>
+    <string name="ns_183" formatted="false">"Set up an app PIN"</string>
+    <string name="ns_184" formatted="false">"Unlock NetScout"</string>
+    <string name="ns_185" formatted="false">"Incorrect PIN."</string>
+    <string name="ns_186" formatted="false">"Too many attempts. Wait one minute and try again."</string>
+    <string name="ns_187" formatted="false">"Use 6 to 12 digits. Save your PIN somewhere safe; recovery is unavailable."</string>
+    <string name="ns_188" formatted="false">"PIN"</string>
+    <string name="ns_189" formatted="false">"Confirm PIN"</string>
+    <string name="ns_190" formatted="false">"Theme"</string>
+    <string name="ns_191" formatted="false">"System"</string>
+    <string name="ns_192" formatted="false">"Light"</string>
+    <string name="ns_193" formatted="false">"Dark"</string>
+    <string name="ns_194" formatted="false">"Accent color"</string>
+    <string name="ns_195" formatted="false">"Intruder alerts (background check)"</string>
+    <string name="ns_196" formatted="false">"First mark your current devices as known (Devices tab). New unknown devices then trigger a notification."</string>
+    <string name="ns_197" formatted="false">"Export report"</string>
+    <string name="ns_198" formatted="false">"Port scanner"</string>
+    <string name="ns_199" formatted="false">"HTTPS check"</string>
+    <string name="ns_200" formatted="false">"Router security check"</string>
+    <string name="ns_201" formatted="false">"Bluetooth LE scanner"</string>
+    <string name="ns_202" formatted="false">"Subnet calculator"</string>
+    <string name="ns_203" formatted="false">"SSL certificate inspector"</string>
+    <string name="ns_204" formatted="false">"Service banner grabber"</string>
+    <string name="ns_205" formatted="false">"DNS speed benchmark"</string>
+    <string name="ns_206" formatted="false">"Best Wi-Fi channel"</string>
+    <string name="ns_207" formatted="false">"IP lookup"</string>
+    <string name="ns_208" formatted="false">"MAC vendor lookup"</string>
+    <string name="ns_209" formatted="false">"Live traffic meter"</string>
+    <string name="ns_210" formatted="false">"Home signal &amp; speed map"</string>
+    <string name="ns_211" formatted="false">"Data usage per app"</string>
+    <string name="ns_212" formatted="false">"Surveillance radar"</string>
+    <string name="ns_213" formatted="false">"Camera finder"</string>
+    <string name="ns_214" formatted="false">"Network topology"</string>
+    <string name="ns_215" formatted="false">"Security center"</string>
+    <string name="ns_216" formatted="false">"Network history"</string>
+    <string name="ns_217" formatted="false">"Share files (LAN)"</string>
+    <string name="ns_218" formatted="false">"Password generator"</string>
+    <string name="ns_219" formatted="false">"Network overview"</string>
+    <string name="ns_220" formatted="false">"Guard &amp; privacy"</string>
+    <string name="ns_221" formatted="false">"Share"</string>
+    <string name="ns_222" formatted="false">"Wi-Fi maps &amp; analysis"</string>
+    <string name="ns_223" formatted="false">"Network tools"</string>
+    <string name="ns_224" formatted="false">"Run"</string>
+    <string name="ns_225" formatted="false">"IP (empty = mine)"</string>
+    <string name="ns_226" formatted="false">"Host / address"</string>
+    <string name="ns_227" formatted="false" tools:ignore="TypographyDashes">"Ports (e.g. 1-1024,8080)"</string>
+    <string name="ns_228" formatted="false">"Port"</string>
+    <string name="ns_229" formatted="false">"Length: "</string>
+    <string name="ns_230" formatted="false">"Generate"</string>
+    <string name="ns_231" formatted="false">"Strength: "</string>
+    <string name="ns_232" formatted="false">"Copy"</string>
+    <string name="ns_233" formatted="false">"Scan (8 s)"</string>
+    <string name="ns_234" formatted="false">"Not connected to Wi-Fi"</string>
+    <string name="ns_235" formatted="false">"Network name"</string>
+    <string name="ns_236" formatted="false">"IP address"</string>
+    <string name="ns_237" formatted="false">"Link speed"</string>
+    <string name="ns_238" formatted="false">"Frequency"</string>
+    <string name="ns_239" formatted="false">"IPv6 address"</string>
+    <string name="ns_240" formatted="false">"IPv6 gateway"</string>
+    <string name="ns_241" formatted="false">"Scan nearby networks"</string>
+    <string name="ns_242" formatted="false">"Channel usage: "</string>
+    <string name="ns_243" formatted="false">"Tools"</string>
+    <string name="ns_244" formatted="false">"Wi-Fi"</string>
+    <string name="ns_245" formatted="false">"Internet"</string>
+    <string name="ns_246" formatted="false">"Settings"</string>
+    <string name="ns_247" formatted="false">"NetScout"</string>
+    <string name="ns_248" formatted="false">"Scan local network"</string>
+</resources>

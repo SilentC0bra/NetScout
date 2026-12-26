@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wifi_scan_running">Recherche des réseaux à proximité…</string>
+    <string name="wifi_scan_permission">Autorisez NetScout à accéder à la localisation dans les paramètres. Sur Android 12 ou plus récent, choisissez la localisation précise, puis réessayez.</string>
+    <string name="wifi_scan_location_off">Activez la localisation dans les paramètres Android, puis réessayez.</string>
+    <string name="wifi_scan_wifi_off">Activez le Wi-Fi, puis réessayez. Il n’est pas nécessaire de vous connecter à un réseau.</string>
+    <string name="wifi_scan_unavailable">La recherche de réseaux Wi-Fi n’est pas disponible sur cet appareil.</string>
+    <string name="wifi_scan_cached">Derniers résultats enregistrés par Android. Aucun nouveau résultat disponible.</string>
+    <string name="wifi_scan_not_started">Android n’a pas lancé la recherche. Il peut limiter leur fréquence. Patientez un instant, puis réessayez.</string>
+    <string name="wifi_scan_failed">Android n’a pas pu terminer la recherche Wi-Fi. Réessayez dans un instant.</string>
+    <string name="wifi_scan_timeout">Android n’a pas renvoyé de nouveaux résultats à temps. Réessayez dans un instant.</string>
+    <string name="wifi_scan_empty">Aucun réseau Wi-Fi trouvé à proximité.</string>
+    <string name="wifi_scan_settings">Ouvrir les paramètres</string>
+    <string name="wifi_scan_hidden">(masqué)</string>
+</resources>

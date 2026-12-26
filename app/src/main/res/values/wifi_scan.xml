@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wifi_scan_running">Scanning nearby networks…</string>
+    <string name="wifi_scan_permission">Allow Location for NetScout in Settings. On Android 12 or later, select Precise, then try again.</string>
+    <string name="wifi_scan_location_off">Turn on Location in Android Settings, then try again.</string>
+    <string name="wifi_scan_wifi_off">Turn on Wi-Fi, then try again. You do not need to connect to a network.</string>
+    <string name="wifi_scan_unavailable">Wi-Fi scanning is not available on this device.</string>
+    <string name="wifi_scan_cached">Showing the last results Android saved. No new results were available.</string>
+    <string name="wifi_scan_not_started">Android did not start a scan. It may be limiting how often scans run. Wait a moment, then try again.</string>
+    <string name="wifi_scan_failed">Android could not finish the Wi-Fi scan. Try again in a moment.</string>
+    <string name="wifi_scan_timeout">Android did not report any new results in time. Try again in a moment.</string>
+    <string name="wifi_scan_empty">No nearby Wi-Fi networks found.</string>
+    <string name="wifi_scan_settings">Open Settings</string>
+    <string name="wifi_scan_hidden">(hidden)</string>
+</resources>
